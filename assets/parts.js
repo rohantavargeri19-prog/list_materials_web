@@ -15,7 +15,11 @@ window.SCHEDULES = [
 
 window.PARTS = [
   // ---- I. Hub ----
-  { s: "hub", n: "Elecrow CrowPanel 7.0\" ESP32-S3 HMI display", p: "The wall panel: 800×480 touchscreen, Wi-Fi, ESP-NOW, LVGL", q: 1, lo: 4619, hi: 4619, v: 1,
+  { s: "hub", n: "ESP32-S3 SuperMini", p: "Wall gateway: hears the units over ESP-NOW and serves the dashboard the Samsung tab shows", q: 1, lo: 450, hi: 700, v: 0,
+    shop: "Robu", u: "https://robu.in/?s=ESP32-S3+super+mini" },
+  { s: "hub", n: "Tablet wall mount + long USB-C cable", p: "Holds your Samsung tab on the wall, always on charge (set Protect battery to 85%)", q: 1, lo: 300, hi: 600, v: 0,
+    shop: "Amazon.in", u: "https://www.amazon.in/s?k=tablet+wall+mount" },
+  { s: "hub", o: 1, n: "Elecrow CrowPanel 7.0\" ESP32-S3 HMI display", p: "Not needed now: the Samsung tab is the screen. Only if you want a dedicated panel later", q: 1, lo: 4619, hi: 4619, v: 1,
     shop: "Robocraze", u: "https://robocraze.com/products/elecrow-7-0-esp32-hmi-display-arduino-lvgl-micropython-platformio-compatible", st: "In stock",
     alt: "4.3\" version, ₹2,739 (sold out)", au: "https://robocraze.com/products/crowpanel-4-3-inch-esp32-hmi-display-with-rgb-tft-touch-screen" },
   { s: "hub", n: "ESP32-S3-DevKitC-1 (N16R8)", p: "Breadboard twin of the node carrier PCB, same chip", q: 1, lo: 900, hi: 1300, v: 0,
@@ -96,6 +100,7 @@ window.PARTS = [
 
 // Swaps already made to get here: [what, was, now, saving, why]
 window.ECONOMIES = [
+  ["Your Samsung tab as the wall screen, with an ESP32-S3 SuperMini gateway, instead of the 7\" CrowPanel", 4619, 1025, "Gateway plus a wall mount. The tab shows the dashboard in a kiosk browser; the units and alarm keep working if Wi-Fi drops."],
   ["Fly from the phone (QGroundControl over the XIAO's Wi-Fi) instead of a FlySky FS-i6X", 8999, 0, "Borrow a radio from the college club for the very first hovers if you can."],
   ["MTF-02P optical flow instead of MTF-01P", 10999, 3246, "Shorter range (2 m), still well above a 1.5 m hover. Ships from abroad, so order early."],
   ["F405 40A all-in-one board instead of the F405 Mini two-board stack", 10499, 6360, "Same flight chip, ArduPilot supported from 4.6."],
