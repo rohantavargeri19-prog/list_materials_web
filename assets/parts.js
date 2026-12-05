@@ -15,7 +15,7 @@ window.SCHEDULES = [
   { k: "dock", no: "II", h: "The Door Dock",
     w: "Phase 1 door hub (reed switch, radar, iPhone check, Telegram alert) and phase 2 lights. Runs on a spare ESP32 you already own until the node PCB arrives." },
   { k: "drone", no: "III", h: "The Drone Guard",
-    w: "Phase 3: a LiteWing ESP32-S3 drone that pops up from its pad, plus a XIAO camera on the wall that takes the intruder's photo. Flown from the phone app; launched by the hub over Wi-Fi." },
+    w: "Version 1: a custom brushed ESP32 drone with the camera on board. It sits on a pad on the platform above the PC, lifts off when the alarm fires, turns to the door, sends the photo, and lands back on the pad." },
   { k: "extra", no: "IV", h: "Already Bought, Off the Plan",
     w: "Bench stock from the same two orders, for breadboard tests and the battery door node. Paid, so counted in the money spent." }
 ];
@@ -79,21 +79,31 @@ window.PARTS = [
     shop: "Robocraze", u: "https://robocraze.com/products/sim-a7670c-4g-lte-development-board-with-4g-antenna", st: "Sold out",
     alt: "Hubtronics (A7670C)", au: "https://hubtronics.in/wireless-modules/a7670c-lass" },
 
-  // ---- III. Drone Guard ----
-  { s: "drone", n: "LiteWing drone + positioning module combo", p: "ESP32-S3 brain, open firmware, optical flow + ToF height hold; battery included", q: 1, lo: 5230, hi: 5230, v: 1,
-    shop: "Quartz Components", u: "https://quartzcomponents.com/products/litewing-indoor-positioning-drone-combo-esp32-dev-board-optical-flow-tof-module", st: "In stock",
-    alt: "Drone only at Robocraze, ₹3,879", au: "https://robocraze.com/products/litewing-esp32-s3-programmable-drone-development-board-with-battery" },
-  { s: "drone", n: "Seeed XIAO ESP32S3 Sense (wall camera)", p: "Fixed camera facing the door; shoots the moment it opens and sends the photo", q: 1, lo: 1599, hi: 1599, v: 1,
+  // ---- III. Drone Guard: custom brushed ESP32 camera drone, V1 ----
+  { s: "drone", n: "Optical flow + ToF height module (PMW3901 + VL53L1X)", p: "Holds the hover over the pad; same sensors as the Crazyflie flow deck that ESP-Drone firmware supports", q: 1, lo: 2095, hi: 2095, v: 1,
+    shop: "Quartz Components", u: "https://quartzcomponents.com/products/litewing-drone-positioning-module-optical-flow-tof-sensor-for-height-hold-indoor-position-hold-vl53l1x-pmw3901", st: "In stock" },
+  { s: "drone", n: "Seeed XIAO ESP32S3 Sense (on the drone)", p: "The built-in camera: takes the JPEG and sends it to Telegram; runs straight off the 1S pack", q: 1, lo: 1599, hi: 1599, v: 1,
     shop: "Robocraze", u: "https://robocraze.com/products/seeed-studio-xiao-esp32s3-sense", st: "Sold out",
     alt: "Hubtronics", au: "https://hubtronics.in/communication-modules/wireless-modules/seeed-studio-xiao-esp32s3-sense" },
-  { s: "drone", n: "Spare 1S LiPo packs for LiteWing", p: "Flights are 1–2 min, so keep one charged on standby", q: 2, lo: 150, hi: 300, v: 0,
-    shop: "Robu", u: "https://robu.in/?s=1s+lipo+battery" },
-  { s: "drone", n: "Spare LiteWing propellers", p: "Indoor bumps break props", q: 1, lo: 100, hi: 250, v: 0,
-    shop: "Robu", u: "https://robu.in/?s=coreless+drone+propeller" },
-  { s: "drone", n: "Camera mount + USB-C lead from the 12 V bus", p: "Wall bracket for the XIAO above the door, powered off an MP1584 buck", q: 1, lo: 150, hi: 300, v: 0,
-    shop: "Amazon.in", u: "https://www.amazon.in/s?k=mini+camera+wall+mount" },
-  { s: "drone", n: "Funnel pad for the LiteWing", p: "Small printed or card funnel with a contrast mark for the flow sensor", q: 1, lo: 100, hi: 300, v: 0,
+  { s: "drone", n: "ESP32-S3 SuperMini (flight controller)", p: "Runs Espressif's open ESP-Drone firmware; separate from the camera board so flying never waits on Wi-Fi photos", q: 1, lo: 450, hi: 700, v: 0,
+    shop: "Robu", u: "https://robu.in/?s=ESP32-S3+super+mini" },
+  { s: "drone", n: "MPU6050 (GY-521) IMU", p: "Gyro and accelerometer for the flight controller", q: 1, lo: 120, hi: 250, v: 0,
+    shop: "Robu", u: "https://robu.in/?s=MPU6050" },
+  { s: "drone", n: "8520 coreless motors (2 CW + 2 CCW) with 65 mm props", p: "Brushed 1S motors; about 150 g of total thrust for a 70 g drone", q: 1, lo: 500, hi: 900, v: 0,
+    shop: "Robu", u: "https://robu.in/?p=46494" },
+  { s: "drone", n: "65 mm spare propellers", p: "Bumps break props", q: 2, lo: 60, hi: 120, v: 0,
+    shop: "Robu", u: "https://aws.robu.in/?p=45963" },
+  { s: "drone", n: "AO3400 / SI2302 MOSFETs + resistors", p: "One low-side switch per motor; flyback diodes from your 1N5819 pack", q: 1, lo: 50, hi: 120, v: 0,
+    shop: "Robu", u: "https://robu.in/?s=AO3400" },
+  { s: "drone", n: "1S 3.7 V 1000 mAh 25C LiPo", p: "Flight pack; charges on the TP4056 board you already bought", q: 2, lo: 300, hi: 550, v: 0,
+    shop: "Robu", u: "https://robu.in/?s=3.7V+1000mAh+lipo" },
+  { s: "drone", n: "Frame: 3D-printed or 100 mm brushed micro frame", p: "Print the Flix / ESP-Drone frame if you can reach a printer; otherwise a cheap brushed frame", q: 1, lo: 200, hi: 600, v: 0,
+    shop: "Robu", u: "https://robu.in/?s=brushed+drone+frame" },
+  { s: "drone", n: "Funnel pad on the platform above the PC", p: "Card or printed funnel with a contrast mark for the flow sensor", q: 1, lo: 100, hi: 300, v: 0,
     shop: "Local", u: "https://www.amazon.in/s?k=anti+slip+mat" },
+  { s: "drone", o: 1, n: "LiteWing drone + positioning module combo", p: "Ready-made alternative: flies out of the box but too small to carry the camera", q: 1, lo: 5230, hi: 5230, v: 1,
+    shop: "Quartz Components", u: "https://quartzcomponents.com/products/litewing-indoor-positioning-drone-combo-esp32-dev-board-optical-flow-tof-module", st: "In stock" },
+
   // ---- IV. Already bought, not on the plan ----
   { s: "extra", n: "1.8\" TFT LCD module", p: "Small colour screen for a node", q: 1, lo: 309, hi: 309, v: 1, paid: 309, on: "Order 2 (18 items)", shop: "Robocraze", u: "https://robocraze.com/search?q=1.8+inch+TFT" },
   { s: "extra", n: "18650 cell 2600 mAh + 1S BMS + holder + TP4056 USB-C charger", p: "Battery door node power", q: 1, lo: 250, hi: 250, v: 1, paid: 250, on: "Order 2 (18 items)", shop: "Robocraze", u: "https://robocraze.com/search?q=18650" },
@@ -106,8 +116,8 @@ window.PARTS = [
 // Swaps already made to get here: [what, was, now, saving, why]
 window.ECONOMIES = [
   ["Your Samsung tab as the wall screen, with an ESP32-S3 SuperMini gateway, instead of the 7\" CrowPanel", 4619, 1025, "Gateway plus a wall mount. The tab shows the dashboard in a kiosk browser; the units and alarm keep working if Wi-Fi drops."],
-  ["LiteWing drone + wall camera instead of the DIY 3.5\" camera drone", 41500, 7700, "The wall camera gets the face as they walk in; the 8 g drone is the pop-up and can't hurt anyone indoors."],
-  ["Fly from the phone app instead of buying a FlySky FS-i6X", 8999, 0, "LiteWing flies from its Wi-Fi app; the hub sends launch over the same link."],
+  ["Custom brushed ESP32 camera drone (V1) instead of the DIY 3.5\" brushless build", 41500, 6600, "Same job, camera on board, about 70 g on 65 mm props. Shorter flights (3–4 min) and you tune the firmware yourself."],
+  ["Fly from the phone app instead of buying a FlySky FS-i6X", 8999, 0, "ESP-Drone flies from its Wi-Fi phone app; the hub sends launch over the same link."],
   ["LED strip as the welcome light too, no WiZ bulb", 850, 0, "The hub drives the strip directly, even with Wi-Fi down."],
   ["No BLE key fob", 300, 0, "Keypad PIN and Telegram /disarm already cover a dead phone."]
 ];

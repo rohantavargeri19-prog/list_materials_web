@@ -224,7 +224,7 @@ tfoot tr{display:flex!important;justify-content:space-between}
       </svg>
     </div>
     <div class="tblock">
-      <div><span>Drawing</span>RW-01 · Rev E</div>
+      <div><span>Drawing</span>RW-01 · Rev F</div>
       <div><span>Title</span>Parts still to buy</div>
       <div><span>For</span>Ro</div>
       <div><span>Prices checked</span><b id="tbDate"></b></div>
@@ -270,13 +270,13 @@ tfoot tr{display:flex!important;justify-content:space-between}
   <div class="wrap">
     <div class="cols">
       <div class="card">
-        <h3>Flying from the telephone</h3>
+        <h3>Building and flying version 1</h3>
         <ol>
-          <li>Charge the LiteWing, fit the positioning module, and fly it from the <b>LiteWing app</b> in height-hold mode to learn how it behaves.</li>
-          <li>Its firmware is open and Crazyflie-compatible, so a script on the PC can send take-off, hover and land over Wi-Fi. Prove the 1.4 m hop there first.</li>
-          <li>Then move that command to the door hub: on an alarm it lights the strip, launches the LiteWing, holds 1.4 m for a few seconds and lands it on the pad.</li>
-          <li>The photo comes from the XIAO on the wall, which starts shooting the moment the door opens, so the alert never waits for the drone.</li>
-          <li>Flights last 1–2 minutes with the module fitted; have the hub check the drone's battery before arming.</li>
+          <li>Flash Espressif's open <a href="https://docs.espressif.com/projects/espressif-esp-drone/en/latest/gettingstarted.html" rel="noopener">ESP-Drone</a> firmware on the ESP32-S3 SuperMini, wired to the MPU6050 and four MOSFET motor drivers.</li>
+          <li>Fly it by hand from the <b>ESP-Drone phone app</b> over Wi-Fi, props on, low over the bed, until the hover is steady. Then add the flow + height module and test height hold.</li>
+          <li>Keep the drone at about 70 g so the 8520 motors have spare lift: frame, motors, 1000 mAh pack, flow module and the XIAO camera.</li>
+          <li>The XIAO runs off the same 1S pack, takes the JPEG and sends it to Telegram itself. The flight board never waits for it.</li>
+          <li>On an alarm the hub lights the room, sends launch, the drone lifts about 40 cm off the pad, turns to the door, photographs, and lands. Keep the pad at least 30 cm from the wall and clear of the PC's exhaust.</li>
         </ol>
       </div>
       <div class="card">
@@ -286,7 +286,7 @@ tfoot tr{display:flex!important;justify-content:space-between}
           <li>The Door Dock means the door hub plus lights; the drone's landing pad sits under the Drone Guard.</li>
           <li>Out-of-stock items name a second shop. Check it before ordering; those second prices weren't confirmed.</li>
           <li>"est." prices come from the project plans, not a shop page. Ranges show low–high.</li>
-          <li>The LiteWing is too small to carry a camera; the 3.5" camera drone build stays possible later if you want photos from the air.</li>
+          <li>Version 1 is a brushed micro drone: 3–4 minute flights and DIY tuning. The 3.5" brushless build stays the upgrade path if you outgrow it.</li>
           <li>Ticks are kept in this browser only.</li>
         </ul>
       </div>
