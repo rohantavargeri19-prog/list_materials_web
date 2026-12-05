@@ -95,7 +95,7 @@ td{padding:11px 8px;vertical-align:top;border-bottom:1px dashed var(--rule)}
 .it{font-weight:700;font-size:16px}
 .pu{font-size:14px;color:var(--soft);margin-top:2px}
 .tag{display:inline-block;font-size:13px;padding:0 6px;border:1px solid;margin-left:6px;line-height:1.55;white-space:nowrap}
-.tag.v{color:var(--mint)}.tag.e{color:var(--amber)}.tag.o{color:var(--soft)}
+.tag.v{color:var(--mint)}.tag.d{color:var(--bg);background:var(--mint);border-color:var(--mint)}.tag.e{color:var(--amber)}.tag.o{color:var(--soft)}
 .oos{color:var(--red)}
 tr.opt td{opacity:.7}
 tr.done td:not(.ck){opacity:.42}
@@ -105,6 +105,8 @@ tr.rowin{animation:rowin .6s ease both}
 td.ck{width:44px}
 td.ck label{display:grid;place-items:center;width:44px;height:44px;margin:-11px -8px}
 tfoot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:700}
+#acct td{font-size:16px}
+#acct tr.fin td{border-top:3px double var(--ink);border-bottom:0;font-size:clamp(20px,2.4vw,28px);font-weight:700;color:var(--amber);padding-top:16px}
 
 /* economies */
 .eco{display:grid;gap:10px;margin-top:8px}
@@ -149,7 +151,7 @@ tfoot tr{display:flex!important;justify-content:space-between}
 <body>
 <nav class="top" aria-label="Sections">
   <b>Room Works · Dwg RW-01</b>
-  <a href="#hub">I. Hub</a><a href="#dock">II. Door Dock</a><a href="#drone">III. Drone Guard</a><a href="#economies">Economies</a><a href="#notes">Notes</a>
+  <a href="#hub">I. Hub</a><a href="#dock">II. Door Dock</a><a href="#drone">III. Drone Guard</a><a href="#extra">IV. Bought</a><a href="#economies">Economies</a><a href="#final">Final price</a>
 </nav>
 
 <header class="band hero">
@@ -222,7 +224,7 @@ tfoot tr{display:flex!important;justify-content:space-between}
       </svg>
     </div>
     <div class="tblock">
-      <div><span>Drawing</span>RW-01 · Rev C</div>
+      <div><span>Drawing</span>RW-01 · Rev E</div>
       <div><span>Title</span>Parts still to buy</div>
       <div><span>For</span>Ro</div>
       <div><span>Prices checked</span><b id="tbDate"></b></div>
@@ -236,10 +238,10 @@ tfoot tr{display:flex!important;justify-content:space-between}
 <section class="band" style="padding-top:0" aria-labelledby="tot-h">
   <div class="wrap totals">
     <div>
-      <h2 id="tot-h" class="mono" style="margin:0;font-size:17px;font-weight:400;color:var(--soft)">Grand total, all three schedules</h2>
+      <h2 id="tot-h" class="mono" style="margin:0;font-size:17px;font-weight:400;color:var(--soft)">Final price, everything included</h2>
       <div class="big" id="grand">₹0</div>
       <p class="bigcap" id="grandCap"></p>
-      <div class="left2">Still to order<br><strong id="left">₹0</strong> <span id="leftN"></span></div>
+      <div class="left2">Already ordered <strong id="spent" style="color:var(--ink)">₹0</strong><br>Still to order<br><strong id="left">₹0</strong> <span id="leftN"></span></div>
     </div>
     <div>
       <div class="bars" id="bars"></div>
@@ -258,8 +260,8 @@ tfoot tr{display:flex!important;justify-content:space-between}
 
 <section class="band" id="economies" style="background:rgba(13,44,83,.55)">
   <div class="wrap sec">
-    <h2><span class="num">IV.</span>Economies effected <span class="sum" id="ecoSum"></span></h2>
-    <p class="why">Swaps already made to the list above, compared with the plan of 2 Dec and the first draft. Each keeps the design working.</p>
+    <h2><span class="num">V.</span>Economies effected <span class="sum" id="ecoSum"></span></h2>
+    <p class="why">Swaps already made to the list above, compared with the first draft of 5 Dec. Each keeps the design working.</p>
     <div class="eco" id="eco"></div>
   </div>
 </section>
@@ -270,26 +272,33 @@ tfoot tr{display:flex!important;justify-content:space-between}
       <div class="card">
         <h3>Flying from the telephone</h3>
         <ol>
-          <li>Flash <a href="https://ardupilot.org/copter/docs/common-esp32-telemetry.html" rel="noopener">DroneBridge for ESP32</a> on the XIAO for testing, wired to a spare UART on the flight board (MAVLink 2, 115200).</li>
-          <li>Install <b>QGroundControl</b> on the phone, join the XIAO's Wi-Fi, and turn on the virtual joystick.</li>
-          <li>In ArduPilot set the ground-station failsafe to <b>Land</b>, so a dropped Wi-Fi link brings it down on its own.</li>
-          <li>Keep the on-screen <b>emergency stop</b> under your thumb. Wi-Fi sticks lag a little, so for the very first hovers a radio borrowed from the college drone club is still the safer kill switch.</li>
-          <li>Later, your own XIAO firmware takes over the same link: launch on the hub's command, climb 1.4 m, photograph, land.</li>
+          <li>Charge the LiteWing, fit the positioning module, and fly it from the <b>LiteWing app</b> in height-hold mode to learn how it behaves.</li>
+          <li>Its firmware is open and Crazyflie-compatible, so a script on the PC can send take-off, hover and land over Wi-Fi. Prove the 1.4 m hop there first.</li>
+          <li>Then move that command to the door hub: on an alarm it lights the strip, launches the LiteWing, holds 1.4 m for a few seconds and lands it on the pad.</li>
+          <li>The photo comes from the XIAO on the wall, which starts shooting the moment the door opens, so the alert never waits for the drone.</li>
+          <li>Flights last 1–2 minutes with the module fitted; have the hub check the drone's battery before arming.</li>
         </ol>
       </div>
       <div class="card">
         <h3>Notes and assumptions</h3>
         <ul>
-          <li><b>None of the Week 0 parts are assumed bought.</b> Tick anything you already have and it leaves "still to order".</li>
+          <li><b>Your two orders of 5 Dec are marked "ordered"</b> at the price you paid. Tick anything else you already have and it leaves "still to order".</li>
           <li>The Door Dock means the door hub plus lights; the drone's landing pad sits under the Drone Guard.</li>
           <li>Out-of-stock items name a second shop. Check it before ordering; those second prices weren't confirmed.</li>
           <li>"est." prices come from the project plans, not a shop page. Ranges show low–high.</li>
-          <li>The flight board takes ArduPilot 4.6 or newer (target <code>SpeedyBeeF405AIO</code>). Check the frame's 25.5 mm mount when it arrives.</li>
-          <li>The MTF-02P ships from abroad via Fruugo; allow a couple of weeks.</li>
+          <li>The LiteWing is too small to carry a camera; the 3.5" camera drone build stays possible later if you want photos from the air.</li>
           <li>Ticks are kept in this browser only.</li>
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="final" style="background:rgba(13,44,83,.55)">
+  <div class="wrap sec">
+    <h2><span class="num">VI.</span>Final account</h2>
+    <p class="why">What has been paid, what is left to buy, and the price of the whole system once everything is in.</p>
+    <div class="scroll"><table id="acct"><tbody></tbody></table></div>
   </div>
 </section>
 
@@ -318,6 +327,16 @@ let n = 0;
 document.getElementById("schedules").innerHTML = S.map(sec => {
   const rows = P.filter(d => d.s === sec.k).map(d => {
     n++;
+    if (d.paid) {
+      return `<tr data-id="${d.id}" class="done paid">
+      <td class="ck"><label for="c-${d.id}" title="Ordered"><input type="checkbox" id="c-${d.id}" checked disabled aria-label="Ordered: ${esc(d.n)}"></label></td>
+      <td class="first"><span class="mono" style="color:var(--soft)">${n}.</span> <span class="it">${esc(d.n)}</span><span class="tag d">ordered</span><div class="pu">${esc(d.p)}</div></td>
+      <td class="r" data-l="Qty">${d.q}</td>
+      <td class="r" data-l="Rate">${f(d.paid / d.q)}</td>
+      <td class="r" data-l="Paid"><b>${f(d.paid)}</b></td>
+      <td data-l="Order" style="text-align:left"><div style="text-align:right">${esc(d.on)}</div></td>
+    </tr>`;
+    }
     const stock = d.st ? `<div class="pu${/out|sold/i.test(d.st) ? " oos" : ""}">${esc(d.st)}</div>` : "";
     const alt = d.alt ? `<div class="pu">or <a href="${esc(d.au)}" rel="noopener">${esc(d.alt)}</a></div>` : "";
     return `<tr data-id="${d.id}" class="${d.o ? "opt" : ""}">
@@ -334,7 +353,7 @@ document.getElementById("schedules").innerHTML = S.map(sec => {
     <p class="why">${sec.w}</p>
     <div class="scroll"><table class="stack"><thead><tr><th><span class="mono" title="Ordered">✓</span></th><th>Article</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th class="r">Shop</th></tr></thead>
     <tbody>${rows}</tbody>
-    <tfoot><tr><td></td><td>Carried forward</td><td></td><td></td><td class="r" id="foot-${sec.k}"></td><td></td></tr></tfoot></table></div>
+    <tfoot><tr><td></td><td id="fl-${sec.k}">Carried forward</td><td></td><td></td><td class="r" id="foot-${sec.k}"></td><td></td></tr></tfoot></table></div>
   </section>`;
 }).join("");
 
@@ -343,29 +362,42 @@ try { const ui = JSON.parse(localStorage.getItem("rw-ui") || "{}"); optT.checked
 
 function totals() {
   const inc = d => !d.o || optT.checked;
-  let G = [0, 0], left = 0, leftN = 0, max = 0;
+  let A = 0, B = 0, SP = 0, left = 0, leftN = 0, max = 0;
   const per = S.map(sec => {
-    let a = 0, b = 0;
-    P.filter(d => d.s === sec.k && inc(d)).forEach(d => { a += d.lo * d.q; b += d.hi * d.q; if (!store[d.id]) { left += mid(d); leftN++; } });
-    G[0] += a; G[1] += b; max = Math.max(max, b);
-    document.getElementById("sum-" + sec.k).textContent = rng(a, b);
-    document.getElementById("foot-" + sec.k).textContent = rng(a, b);
-    return { sec, a, b };
+    let a = 0, b = 0, sp = 0;
+    P.filter(d => d.s === sec.k && inc(d)).forEach(d => {
+      if (d.paid) { sp += d.paid; return; }
+      a += d.lo * d.q; b += d.hi * d.q;
+      if (!store[d.id]) { left += mid(d); leftN++; }
+    });
+    A += a; B += b; SP += sp; max = Math.max(max, sp + b);
+    document.getElementById("sum-" + sec.k).textContent = rng(sp + a, sp + b);
+    document.getElementById("foot-" + sec.k).textContent = rng(sp + a, sp + b);
+    document.getElementById("fl-" + sec.k).textContent = sp ? `Carried forward: ${f(sp)} paid + ${rng(a, b)} to buy` : "Carried forward";
+    return { sec, a, b, sp };
   });
-  document.getElementById("grand").textContent = rng(G[0], G[1]);
-  const chk = P.filter(d => d.v && inc(d)).length, all = P.filter(inc).length;
-  document.getElementById("grandCap").textContent = `${chk} of ${all} prices read from the shop page; the rest are estimates. Optional items ${optT.checked ? "are" : "are not"} counted.`;
+  document.getElementById("grand").textContent = rng(SP + A, SP + B);
+  const chk = P.filter(d => d.v && !d.paid && inc(d)).length, all = P.filter(d => !d.paid && inc(d)).length;
+  document.getElementById("grandCap").textContent = `${f(SP)} already paid plus ${rng(A, B)} still to buy. ${chk} of the ${all} prices still to pay were read from the shop page. Optional items ${optT.checked ? "are" : "are not"} counted.`;
+  document.getElementById("spent").textContent = f(SP);
   document.getElementById("left").textContent = "about " + f(left);
   document.getElementById("leftN").textContent = `across ${leftN} article${leftN === 1 ? "" : "s"}`;
-  document.getElementById("bars").innerHTML = per.map(p => `<div class="bar"><span>${p.sec.no}. ${p.sec.h.replace("The ", "")}</span><span class="track"><span class="fill" data-w="${(p.b / max * 100).toFixed(1)}"></span></span><span class="val">${rng(p.a, p.b)}</span></div>`).join("");
+  document.getElementById("bars").innerHTML = per.map(p => `<div class="bar"><span>${p.sec.no}. ${p.sec.h.replace("The ", "").replace("Already Bought, Off the Plan", "Bench stock")}</span><span class="track"><span class="fill" data-w="${((p.sp + p.b) / max * 100).toFixed(1)}"></span></span><span class="val">${rng(p.sp + p.a, p.sp + p.b)}</span></div>`).join("");
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".bar .fill").forEach(el => el.style.width = el.dataset.w + "%")));
+  const O = window.ORDERS || [];
+  document.querySelector("#acct tbody").innerHTML =
+    O.map(o => `<tr><td>${esc(o[0])}</td><td class="r">${f(o[1])}</td></tr>`).join("") +
+    `<tr><td><b>Already paid</b></td><td class="r"><b>${f(SP)}</b></td></tr>` +
+    per.filter(p => p.b).map(p => `<tr><td>Still to buy: ${p.sec.h}</td><td class="r">${rng(p.a, p.b)}</td></tr>`).join("") +
+    `<tr><td><b>Still to buy, all schedules</b></td><td class="r"><b>${rng(A, B)}</b></td></tr>` +
+    `<tr class="fin"><td>Final price of the whole system</td><td class="r">${rng(SP + A, SP + B)}</td></tr>`;
 }
 function rows() {
   document.querySelectorAll("tbody tr").forEach(tr => {
     const id = tr.dataset.id, cb = tr.querySelector("input");
-    cb.checked = !!store[id];
-    tr.classList.toggle("done", !!store[id]);
-    tr.hidden = hideT.checked && !!store[id];
+    const paid = tr.classList.contains("paid");
+    if (!paid) { cb.checked = !!store[id]; tr.classList.toggle("done", !!store[id]); }
+    tr.hidden = hideT.checked && (paid || !!store[id]);
   });
 }
 document.getElementById("schedules").addEventListener("change", e => {
