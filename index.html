@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room Works Parts Schedule</title>
+<meta name="description" content="Bill of materials still to buy for the Hub, the Door Dock and the Drone Guard, with Indian shop links and prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal shopping list issued as a patent-office drawing, c.1905
+   IDEA a cyanotype engineering sheet: title block, balloons, dimension lines, schedule of parts
+   PICTURE the hero drawing: wall hub, door with radar, drone hovering over its funnel pad, drawn in chalk lines
+   COLOUR prussian blue ground, chalk white ink, amber pencil for figures that matter, mint for checked
+   TYPE Cormorant Garamond for titles and prose, Courier Prime for figures and labels
+   LAYOUT hero = full sheet with drawing and title block; then totals strip, three schedules, economies, notes */
+:root{--bg:#123a6b;--deep:#0d2c53;--ink:#eef4ff;--soft:rgba(238,244,255,.72);--rule:rgba(232,240,255,.28);--amber:#ffd6a0;--mint:#b9f5c8;--red:#ffb3a7;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit;text-underline-offset:3px}
+.mono{font-family:"Courier Prime",ui-monospace,monospace}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+nav.top{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px);background:rgba(13,44,83,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);font:15px/1.2 "Courier Prime",monospace}
+nav.top b{margin-right:auto;font-weight:700}
+nav.top a{text-decoration:none;padding:12px 2px;border-bottom:1px solid transparent}
+nav.top a:hover,nav.top a:focus-visible{border-bottom-color:var(--amber);outline:none}
+
+/* hero */
+.hero{position:relative;padding-top:clamp(24px,3vw,44px)}
+.hero h1{margin:0;font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.015em;font-weight:700;max-width:20ch;text-wrap:balance}
+.lede{max-width:56ch;margin:16px 0 0;font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
+.sheet{position:relative;margin-top:clamp(18px,2.5vw,34px);border:1px solid var(--ink);padding:10px}
+.sheet::before{content:"";position:absolute;inset:5px;border:1px solid var(--rule);pointer-events:none}
+.sheet svg{display:block;width:100%;height:auto}
+.ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.th{stroke-width:1.1;opacity:.75}
+.dash{stroke-dasharray:6 6}
+.am{stroke:var(--amber)}
+.fl{fill:rgba(232,240,255,.08)}
+.lbl{fill:var(--ink);font:700 22px "Courier Prime",monospace}
+.lbl.am{fill:var(--amber);stroke:none}
+.ball circle{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.ball text{fill:var(--ink);font:700 22px "Cormorant Garamond",serif;text-anchor:middle;dominant-baseline:central}
+.draw{stroke-dasharray:var(--l,1400);stroke-dashoffset:var(--l,1400);animation:ink 2.2s ease forwards;animation-delay:var(--d,0s)}
+@keyframes ink{to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:fade .8s ease forwards;animation-delay:var(--d,1.6s)}
+@keyframes fade{to{opacity:1}}
+.hover{animation:bob 3.6s ease-in-out 2.4s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.wave{opacity:0;transform-box:fill-box;transform-origin:0 50%;animation:wave 2.6s ease-out infinite}
+.wave:nth-of-type(2){animation-delay:.6s}.wave:nth-of-type(3){animation-delay:1.2s}
+@keyframes wave{0%{opacity:0;transform:scale(.6)}30%{opacity:.9}100%{opacity:0;transform:scale(1.25)}}
+.scan{position:absolute;top:10px;bottom:10px;left:10px;width:22%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);animation:scan 3.4s ease-in-out .3s 1 both}
+@keyframes scan{from{transform:translateX(-30%);opacity:1}to{transform:translateX(420%);opacity:0}}
+.tblock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--ink);border-top:0;font:14px/1.3 "Courier Prime",monospace}
+.tblock div{padding:8px 10px;border-right:1px solid var(--rule)}
+.tblock div:last-child{border-right:0}
+.tblock span{display:block;color:var(--soft);font-size:13px}
+.stamp{position:absolute;right:clamp(16px,4vw,40px);top:clamp(20px,3vw,40px);border:3px double var(--amber);color:var(--amber);padding:8px 14px;font:700 15px/1.2 "Courier Prime",monospace;text-align:center;transform:rotate(-8deg);animation:slam .55s cubic-bezier(.2,1.6,.4,1) 1.1s both}
+@keyframes slam{from{transform:scale(2.4) rotate(-2deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:.95}}
+
+/* totals */
+.totals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px);align-items:start}
+.big{font:700 clamp(28px,3.3vw,44px)/1.05 "Courier Prime",monospace;color:var(--amber);white-space:nowrap}
+.bigcap{margin:8px 0 0;color:var(--soft);max-width:40ch}
+.left2{margin-top:18px;font:16px/1.4 "Courier Prime",monospace}
+.left2 strong{font-size:24px;color:var(--mint);white-space:nowrap}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:12em minmax(0,1fr) 9.5em;gap:12px;align-items:center;font:15px/1.3 "Courier Prime",monospace}
+.bar .track{height:14px;border:1px solid var(--rule);position:relative}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 6px);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar .val{white-space:nowrap;text-align:right}
+.controls{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font:15px "Courier Prime",monospace}
+.controls label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+input[type=checkbox]{appearance:none;width:22px;height:22px;border:1.5px solid var(--ink);background:transparent;display:grid;place-items:center;cursor:pointer;margin:0;flex:none}
+input[type=checkbox]:checked{background:var(--mint);border-color:var(--mint)}
+input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid var(--deep);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input[type=checkbox]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+button.reset{font:15px "Courier Prime",monospace;min-height:44px;padding:0 14px;background:transparent;color:var(--ink);border:1px solid var(--rule);cursor:pointer}
+button.reset:hover,button.reset:focus-visible{border-color:var(--amber);outline:none}
+
+/* schedules */
+.sec h2{margin:0;font-size:clamp(32px,4vw,48px);line-height:1.05;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.sec h2 .num{font:700 18px "Courier Prime",monospace;color:var(--amber)}
+.sec h2 .sum{margin-left:auto;font:700 20px "Courier Prime",monospace;white-space:nowrap}
+.why{margin:10px 0 18px;max-width:72ch;font-size:19px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:15px/1.4 "Courier Prime",monospace}
+th{text-align:left;font-weight:400;color:var(--soft);padding:8px;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:11px 8px;vertical-align:top;border-bottom:1px dashed var(--rule)}
+.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.it{font-weight:700;font-size:16px}
+.pu{font-size:14px;color:var(--soft);margin-top:2px}
+.tag{display:inline-block;font-size:13px;padding:0 6px;border:1px solid;margin-left:6px;line-height:1.55;white-space:nowrap}
+.tag.v{color:var(--mint)}.tag.e{color:var(--amber)}.tag.o{color:var(--soft)}
+.oos{color:var(--red)}
+tr.opt td{opacity:.7}
+tr.done td:not(.ck){opacity:.42}
+tr.done .it{text-decoration:line-through}
+tr.rowin{animation:rowin .6s ease both}
+@keyframes rowin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+td.ck{width:44px}
+td.ck label{display:grid;place-items:center;width:44px;height:44px;margin:-11px -8px}
+tfoot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:700}
+
+/* economies */
+.eco{display:grid;gap:10px;margin-top:8px}
+.erow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) max-content;gap:16px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--rule)}
+.erow .what{font-size:19px;line-height:1.3}
+.erow .what small{display:block;font-size:16px;color:var(--soft)}
+.erow .was{font:14px "Courier Prime",monospace;color:var(--soft)}
+.erow .was s{color:var(--red)}
+.erow .sv{font:700 20px "Courier Prime",monospace;color:var(--mint);white-space:nowrap;text-align:right}
+.ebar{height:8px;margin-top:6px;background:repeating-linear-gradient(90deg,var(--mint) 0 4px,transparent 4px 7px)}
+.esum{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:18px;font:700 22px "Courier Prime",monospace}
+
+/* notes */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.card{border:1px solid var(--rule);padding:20px 22px;position:relative}
+.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border:solid var(--ink)}
+.card::before{left:-1px;top:-1px;border-width:2px 0 0 2px}.card::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.card h3{margin:0 0 8px;font-size:28px;line-height:1.1}
+.card ol,.card ul{margin:0;padding-left:1.2em}
+.card li{margin-bottom:8px}
+code{font-family:"Courier Prime",monospace;font-size:.92em;overflow-wrap:anywhere;color:var(--amber)}
+footer{border-top:1px solid var(--ink);font:14px/1.6 "Courier Prime",monospace;color:var(--soft)}
+
+@media(max-width:900px){.totals,.cols{grid-template-columns:minmax(0,1fr)}.tblock{grid-template-columns:repeat(3,minmax(0,1fr))}.tblock div:nth-child(3){border-right:0}.tblock div:nth-child(-n+3){border-bottom:1px solid var(--rule)}}
+@media(max-width:600px){
+nav.top{font-size:14px;gap:0 14px}nav.top b{width:100%}
+.stamp{position:static;display:inline-block;margin-top:14px}
+.bar{grid-template-columns:minmax(0,1fr) max-content}.bar .track{grid-column:1/-1;order:3}
+.erow{grid-template-columns:minmax(0,1fr) max-content}.erow .was{grid-column:1/-1;order:3}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:44px minmax(0,1fr);padding-block:8px;border-bottom:1px dashed var(--rule)}
+.stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;grid-column:2;text-align:right}
+.stack td::before{content:attr(data-l);color:var(--soft);text-align:left;flex:none}
+.stack td.first{display:block;text-align:left}.stack td.first::before{content:none}
+.stack td.ck{grid-column:1;grid-row:1/span 6;display:block}.stack td.ck::before{content:none}
+.stack td.ck label{margin:0}
+.stack td:empty{display:none}
+tfoot tr{display:flex!important;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.fade{opacity:1}.wave{opacity:.7}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections">
+  <b>Room Works · Dwg RW-01</b>
+  <a href="#hub">I. Hub</a><a href="#dock">II. Door Dock</a><a href="#drone">III. Drone Guard</a><a href="#economies">Economies</a><a href="#notes">Notes</a>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Schedule of Parts for the Hub, the Door Dock &amp; the Drone Guard</h1>
+    <p class="lede">Everything still to be bought for Ro's room system, with a shop and a price for each. Parts already in the drawer (Uno, ESP32s, keypad, LCDs, buzzers, servos, relay, resistors) are left off.</p>
+    <div class="sheet">
+      <div class="scan" aria-hidden="true"></div>
+      <svg viewBox="0 0 1200 480" role="img" aria-label="Drawing: the wall hub, the door with its radar unit, and the drone hovering above its funnel pad, linked by radio">
+        <!-- floor and wall -->
+        <path class="ln th draw" style="--l:1200" d="M30 430 H1170"/>
+        <path class="ln th dash draw" style="--l:1200;--d:.2s" d="M30 448 H1170"/>
+        <!-- I. Hub: wall panel -->
+        <g>
+          <rect class="ln draw fl" style="--l:900;--d:.2s" x="90" y="110" width="250" height="160" rx="10"/>
+          <rect class="ln th draw" style="--l:800;--d:.4s" x="106" y="126" width="218" height="128"/>
+          <rect class="ln th draw" style="--l:200;--d:.7s" x="120" y="140" width="58" height="42"/>
+          <rect class="ln th draw" style="--l:200;--d:.8s" x="186" y="140" width="58" height="42"/>
+          <rect class="ln th draw" style="--l:200;--d:.9s" x="252" y="140" width="58" height="42"/>
+          <rect class="ln th draw" style="--l:400;--d:1s" x="120" y="192" width="124" height="48"/>
+          <circle class="ln th draw" style="--l:140;--d:1.1s" cx="278" cy="216" r="22"/>
+          <path class="ln th am draw" style="--l:40;--d:1.6s" d="M278 216 L292 202"/>
+          <path class="ln th draw" style="--l:400;--d:.6s" d="M215 270 V430"/>
+          <rect class="ln th draw" style="--l:200;--d:.9s" x="190" y="300" width="50" height="34"/>
+          <!-- dimension: panel width -->
+          <path class="ln th am draw" style="--l:300;--d:1.4s" d="M90 92 H340 M90 84 V100 M340 84 V100"/>
+          <text class="lbl am fade" style="--d:1.8s" x="215" y="78" text-anchor="middle">7"</text>
+        </g>
+        <!-- II. Door Dock -->
+        <g>
+          <path class="ln draw" style="--l:900;--d:.3s" d="M470 430 V90 H640 V430"/>
+          <path class="ln th draw" style="--l:800;--d:.5s" d="M484 430 V104 H626 V430"/>
+          <path class="ln draw fl" style="--l:900;--d:.7s" d="M640 104 L720 132 V444 L640 430 Z"/>
+          <circle class="ln th draw" style="--l:60;--d:1.2s" cx="706" cy="280" r="6"/>
+          <rect class="ln am draw" style="--l:80;--d:1.3s" x="622" y="96" width="16" height="10"/>
+          <rect class="ln am draw" style="--l:80;--d:1.3s" x="646" y="106" width="16" height="10"/>
+          <rect class="ln draw fl" style="--l:300;--d:1s" x="510" y="150" width="78" height="54" rx="6"/>
+          <circle class="ln th draw" style="--l:60;--d:1.3s" cx="530" cy="177" r="7"/>
+          <g class="fade" style="--d:1.8s">
+            <path class="ln th wave" d="M549 210 q-26 30 0 60 M549 210 q26 30 0 60"/>
+            <path class="ln th wave" d="M549 210 q-46 44 0 92 M549 210 q46 44 0 92"/>
+            <path class="ln th wave" d="M549 210 q-66 60 0 124 M549 210 q66 60 0 124"/>
+          </g>
+        </g>
+        <!-- radio link -->
+        <path class="ln th dash am draw" style="--l:900;--d:1.6s" d="M340 160 C420 40,520 40,560 150"/>
+        <path class="ln th dash am draw" style="--l:900;--d:1.9s" d="M588 160 C700 20,860 30,930 190"/>
+        <!-- III. Drone Guard: pad + hovering drone -->
+        <g>
+          <path class="ln draw fl" style="--l:500;--d:.6s" d="M850 430 L880 386 H1080 L1110 430"/>
+          <path class="ln th draw" style="--l:300;--d:.9s" d="M900 386 L920 404 H1040 L1060 386"/>
+          <path class="ln th am draw" style="--l:120;--d:1.2s" d="M965 395 H995 M980 388 V402"/>
+          <g class="hover">
+            <path class="ln draw" style="--l:300;--d:1s" d="M880 214 H1080"/>
+            <ellipse class="ln draw" style="--l:300;--d:1.1s" cx="905" cy="210" rx="46" ry="12"/>
+            <ellipse class="ln draw" style="--l:300;--d:1.2s" cx="1055" cy="210" rx="46" ry="12"/>
+            <path class="ln draw" style="--l:200;--d:1.3s" d="M859 210 V226 M951 210 V226 M1009 210 V226 M1101 210 V226"/>
+            <rect class="ln draw fl" style="--l:300;--d:1.2s" x="945" y="214" width="70" height="30" rx="6"/>
+            <circle class="ln th am draw" style="--l:60;--d:1.6s" cx="1015" cy="232" r="7"/>
+            <path class="ln th dash draw" style="--l:200;--d:1.8s" d="M980 244 V380"/>
+          </g>
+          <!-- dimension: hover height -->
+          <path class="ln th am draw" style="--l:400;--d:1.6s" d="M1140 386 V214 M1130 386 H1150 M1130 214 H1150"/>
+          <text class="lbl am fade" style="--d:2s" x="1122" y="306" text-anchor="end">1.4 m</text>
+        </g>
+        <!-- balloons -->
+        <g class="ball fade" style="--d:1.9s"><path class="ln th" d="M90 270 L60 330"/><circle cx="52" cy="346" r="22"/><text x="52" y="347">I</text></g>
+        <g class="ball fade" style="--d:2.1s"><path class="ln th" d="M470 300 L420 330"/><circle cx="404" cy="342" r="22"/><text x="404" y="343">II</text></g>
+        <g class="ball fade" style="--d:2.3s"><path class="ln th" d="M880 410 L830 360"/><circle cx="816" cy="346" r="22"/><text x="816" y="347">III</text></g>
+      </svg>
+    </div>
+    <div class="tblock">
+      <div><span>Drawing</span>RW-01 · Rev B</div>
+      <div><span>Title</span>Parts still to buy</div>
+      <div><span>For</span>Ro</div>
+      <div><span>Prices checked</span><b id="tbDate"></b></div>
+      <div><span>Articles</span><b id="tbCount"></b></div>
+      <div><span>Scale</span>Not to scale</div>
+    </div>
+  </div>
+  <div class="stamp" aria-hidden="true">ISSUED FOR<br>PURCHASE</div>
+</header>
+
+<section class="band" style="padding-top:0" aria-labelledby="tot-h">
+  <div class="wrap totals">
+    <div>
+      <h2 id="tot-h" class="mono" style="margin:0;font-size:17px;font-weight:400;color:var(--soft)">Grand total, all three schedules</h2>
+      <div class="big" id="grand">₹0</div>
+      <p class="bigcap" id="grandCap"></p>
+      <div class="left2">Still to order<br><strong id="left">₹0</strong> <span id="leftN"></span></div>
+    </div>
+    <div>
+      <div class="bars" id="bars"></div>
+      <div class="controls">
+        <label for="optT"><input type="checkbox" id="optT"> Count optional items</label>
+        <label for="hideT"><input type="checkbox" id="hideT"> Hide what I've ordered</label>
+        <button class="reset" id="resetB" type="button">Clear ticks</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap" id="schedules"></div>
+</main>
+
+<section class="band" id="economies" style="background:rgba(13,44,83,.55)">
+  <div class="wrap sec">
+    <h2><span class="num">IV.</span>Economies effected <span class="sum" id="ecoSum"></span></h2>
+    <p class="why">Swaps already made to the list above, compared with the plan of 2 Dec and the first draft. Each keeps the design working.</p>
+    <div class="eco" id="eco"></div>
+  </div>
+</section>
+
+<section class="band" id="notes">
+  <div class="wrap">
+    <div class="cols">
+      <div class="card">
+        <h3>Flying from the telephone</h3>
+        <ol>
+          <li>Flash <a href="https://ardupilot.org/copter/docs/common-esp32-telemetry.html" rel="noopener">DroneBridge for ESP32</a> on the XIAO for testing, wired to a spare UART on the flight board (MAVLink 2, 115200).</li>
+          <li>Install <b>QGroundControl</b> on the phone, join the XIAO's Wi-Fi, and turn on the virtual joystick.</li>
+          <li>In ArduPilot set the ground-station failsafe to <b>Land</b>, so a dropped Wi-Fi link brings it down on its own.</li>
+          <li>Keep the on-screen <b>emergency stop</b> under your thumb. Wi-Fi sticks lag a little, so for the very first hovers a radio borrowed from the college drone club is still the safer kill switch.</li>
+          <li>Later, your own XIAO firmware takes over the same link: launch on the hub's command, climb 1.4 m, photograph, land.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Notes and assumptions</h3>
+        <ul>
+          <li><b>None of the Week 0 parts are assumed bought.</b> Tick anything you already have and it leaves "still to order".</li>
+          <li>The Door Dock means the door hub plus lights; the drone's landing pad sits under the Drone Guard.</li>
+          <li>Out-of-stock items name a second shop. Check it before ordering; those second prices weren't confirmed.</li>
+          <li>"est." prices come from the project plans, not a shop page. Ranges show low–high.</li>
+          <li>The flight board takes ArduPilot 4.6 or newer (target <code>SpeedyBeeF405AIO</code>). Check the frame's 25.5 mm mount when it arrives.</li>
+          <li>The MTF-02P ships from abroad via Fruugo; allow a couple of weeks.</li>
+          <li>Ticks are kept in this browser only.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">Room Works, drawing RW-01. Prices in Indian rupees incl. GST where shown, read from each shop's page on <span id="ftDate"></span>. Shops change prices daily; confirm before you pay.</div>
+</footer>
+
+<script src="assets/parts.js"></script>
+<script>
+{
+const P = window.PARTS || [], S = window.SCHEDULES || [], E = window.ECONOMIES || [];
+const f = x => "₹" + Math.round(x).toLocaleString("en-IN");
+const rng = (a, b) => a === b ? f(a) : f(a) + "–" + f(b).slice(1);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mid = d => (d.lo + d.hi) / 2 * d.q;
+let store = {};
+try { store = JSON.parse(localStorage.getItem("rw-ticks") || "{}"); } catch (e) { store = {}; }
+const save = () => { try { localStorage.setItem("rw-ticks", JSON.stringify(store)); } catch (e) {} };
+P.forEach((d, i) => d.id = d.s + "-" + i);
+
+document.getElementById("tbDate").textContent = window.CHECKED;
+document.getElementById("ftDate").textContent = window.CHECKED;
+document.getElementById("tbCount").textContent = P.length + " in 3 schedules";
+
+let n = 0;
+document.getElementById("schedules").innerHTML = S.map(sec => {
+  const rows = P.filter(d => d.s === sec.k).map(d => {
+    n++;
+    const stock = d.st ? `<div class="pu${/out|sold/i.test(d.st) ? " oos" : ""}">${esc(d.st)}</div>` : "";
+    const alt = d.alt ? `<div class="pu">or <a href="${esc(d.au)}" rel="noopener">${esc(d.alt)}</a></div>` : "";
+    return `<tr data-id="${d.id}" class="${d.o ? "opt" : ""}">
+      <td class="ck"><label for="c-${d.id}" title="Ordered"><input type="checkbox" id="c-${d.id}" aria-label="Ordered: ${esc(d.n)}"></label></td>
+      <td class="first"><span class="mono" style="color:var(--soft)">${n}.</span> <span class="it">${esc(d.n)}</span>${d.o ? '<span class="tag o">optional</span>' : ""}<div class="pu">${esc(d.p)}</div></td>
+      <td class="r" data-l="Qty">${d.q}</td>
+      <td class="r" data-l="Rate">${rng(d.lo, d.hi)}<span class="tag ${d.v ? "v" : "e"}">${d.v ? "checked" : "est."}</span></td>
+      <td class="r" data-l="Amount"><b>${rng(d.lo * d.q, d.hi * d.q)}</b></td>
+      <td data-l="Shop" style="text-align:left"><div style="text-align:right"><a href="${esc(d.u)}" rel="noopener">${esc(d.shop)}</a>${stock}${alt}</div></td>
+    </tr>`;
+  }).join("");
+  return `<section class="sec" id="${sec.k}" style="margin-top:clamp(34px,5vw,64px)">
+    <h2><span class="num">${sec.no}.</span>${sec.h}<span class="sum" id="sum-${sec.k}"></span></h2>
+    <p class="why">${sec.w}</p>
+    <div class="scroll"><table class="stack"><thead><tr><th><span class="mono" title="Ordered">✓</span></th><th>Article</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th class="r">Shop</th></tr></thead>
+    <tbody>${rows}</tbody>
+    <tfoot><tr><td></td><td>Carried forward</td><td></td><td></td><td class="r" id="foot-${sec.k}"></td><td></td></tr></tfoot></table></div>
+  </section>`;
+}).join("");
+
+const optT = document.getElementById("optT"), hideT = document.getElementById("hideT");
+try { const ui = JSON.parse(localStorage.getItem("rw-ui") || "{}"); optT.checked = !!ui.opt; hideT.checked = !!ui.hide; } catch (e) {}
+
+function totals() {
+  const inc = d => !d.o || optT.checked;
+  let G = [0, 0], left = 0, leftN = 0, max = 0;
+  const per = S.map(sec => {
+    let a = 0, b = 0;
+    P.filter(d => d.s === sec.k && inc(d)).forEach(d => { a += d.lo * d.q; b += d.hi * d.q; if (!store[d.id]) { left += mid(d); leftN++; } });
+    G[0] += a; G[1] += b; max = Math.max(max, b);
+    document.getElementById("sum-" + sec.k).textContent = rng(a, b);
+    document.getElementById("foot-" + sec.k).textContent = rng(a, b);
+    return { sec, a, b };
+  });
+  document.getElementById("grand").textContent = rng(G[0], G[1]);
+  const chk = P.filter(d => d.v && inc(d)).length, all = P.filter(inc).length;
+  document.getElementById("grandCap").textContent = `${chk} of ${all} prices read from the shop page; the rest are estimates. Optional items ${optT.checked ? "are" : "are not"} counted.`;
+  document.getElementById("left").textContent = "about " + f(left);
+  document.getElementById("leftN").textContent = `across ${leftN} article${leftN === 1 ? "" : "s"}`;
+  document.getElementById("bars").innerHTML = per.map(p => `<div class="bar"><span>${p.sec.no}. ${p.sec.h.replace("The ", "")}</span><span class="track"><span class="fill" data-w="${(p.b / max * 100).toFixed(1)}"></span></span><span class="val">${rng(p.a, p.b)}</span></div>`).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".bar .fill").forEach(el => el.style.width = el.dataset.w + "%")));
+}
+function rows() {
+  document.querySelectorAll("tbody tr").forEach(tr => {
+    const id = tr.dataset.id, cb = tr.querySelector("input");
+    cb.checked = !!store[id];
+    tr.classList.toggle("done", !!store[id]);
+    tr.hidden = hideT.checked && !!store[id];
+  });
+}
+document.getElementById("schedules").addEventListener("change", e => {
+  const tr = e.target.closest("tr"); if (!tr) return;
+  if (e.target.checked) store[tr.dataset.id] = 1; else delete store[tr.dataset.id];
+  save(); rows(); totals();
+});
+const ui = () => { try { localStorage.setItem("rw-ui", JSON.stringify({ opt: optT.checked, hide: hideT.checked })); } catch (e) {} };
+optT.addEventListener("change", () => { ui(); totals(); });
+hideT.addEventListener("change", () => { ui(); rows(); });
+document.getElementById("resetB").addEventListener("click", () => { store = {}; save(); rows(); totals(); });
+
+let saved = 0;
+const emax = Math.max(...E.map(e => e[1] - e[2]));
+document.getElementById("eco").innerHTML = E.map(([w, was, now, why]) => {
+  const s = was - now; saved += s;
+  return `<div class="erow"><div class="what">${esc(w)}<small>${esc(why)}</small></div><div class="was"><s>${f(was)}</s> → ${now ? f(now) : "₹0"}<div class="ebar" style="width:${(s / emax * 100).toFixed(1)}%"></div></div><div class="sv">−${f(s)}</div></div>`;
+}).join("") + "";
+document.getElementById("ecoSum").textContent = "−" + f(saved);
+
+rows(); totals();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduce) document.querySelectorAll("tbody tr").forEach((tr, i) => { tr.style.animationDelay = (i % 14) * 45 + "ms"; tr.classList.add("rowin"); });
+}
+</script>
+</body>
+</html>
