@@ -45,6 +45,8 @@ window.PARTS = [
     shop: "Robu", u: "https://robu.in/?s=WS2812+ring" },
   { s: "hub", n: "TP-Link Tapo L920-5 smart Wi-Fi RGBIC light strip, 5 m", p: "Workspace and hub ambient light; runs on the Tapo app and works with Home Assistant later", q: 1, lo: 2799, hi: 2799, v: 1,
     shop: "Amazon.in", u: "https://www.amazon.in/s?k=TP-Link+Tapo+L920-5", st: "Deal price (MRP ₹5,799)" },
+  { s: "hub", n: "Wipro Next smart Wi-Fi LED batten, 20 W (CCT + RGB)", p: "Replaces the tubelight behind you: 2700–6500 K dimmable reading light, and bright even light for the drone camera. Works with Alexa / Google", q: 1, lo: 1199, hi: 1199, v: 1,
+    shop: "Zepto / Amazon.in", u: "https://www.amazon.in/s?k=Wipro+Next+smart+wifi+LED+batten+20W", st: "Deal price (MRP ₹2,690)" },
   { s: "hub", n: "Qwiic JST-SH 4-pin cable (150 mm) + JST-PH 4-pin headers", p: "Plug-in wiring between boards and sensors: ₹175 cable, ₹22 per header", q: 1, lo: 263, hi: 400, v: 1,
     shop: "Robu", u: "https://robu.in/?s=STEMMA+QT+Qwiic+JST+SH+4-pin+cable", st: "In stock" },
   { s: "hub", n: "Node carrier PCB rev A, 5 assembled", p: "JLCPCB order, including shipping and customs", q: 1, lo: 3000, hi: 6000, v: 0,
