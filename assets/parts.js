@@ -119,7 +119,15 @@ window.PARTS = [
   { s: "extra", n: "MB102 830-point breadboards", p: "Breadboard tests before the PCB", q: 2, lo: 69, hi: 69, v: 1, paid: 138, on: "Order 2 (18 items)", shop: "Robocraze", u: "https://robocraze.com/search?q=MB102" },
   { s: "extra", n: "Jumper wires: 2× M-F 40 pcs, 1× M-M 20 pcs", p: "Breadboard wiring", q: 1, lo: 129, hi: 129, v: 1, paid: 129, on: "Order 2 (18 items)", shop: "Robocraze", u: "https://robocraze.com/search?q=jumper+wires" },
   { s: "extra", n: "Logic level converters (4-ch + 7Semi BSS138)", p: "Fine for I2C and UART; not for LED strip data", q: 1, lo: 56, hi: 56, v: 1, paid: 56, on: "Order 2 (18 items)", shop: "Robocraze", u: "https://robocraze.com/search?q=logic+level+converter" },
-  { s: "extra", n: "BC558 transistors, pack of 5", p: "Buzzer and LED drivers", q: 1, lo: 12, hi: 12, v: 1, paid: 12, on: "Order 2 (18 items)", shop: "Robocraze", u: "https://robocraze.com/search?q=BC558" }
+  { s: "extra", n: "BC558 transistors, pack of 5", p: "Buzzer and LED drivers", q: 1, lo: 12, hi: 12, v: 1, paid: 12, on: "Order 2 (18 items)", shop: "Robocraze", u: "https://robocraze.com/search?q=BC558" },
+
+  // ---- Rebuys: damaged on the bench, 9 Dec 2026 (kept at the end so saved ticks don't shift) ----
+  { s: "dock", rb: 1, n: "ESP32-C3 SuperMini (replacement)", p: "Damaged, rebuy. Buy this one first: it runs the door node", q: 1, lo: 259, hi: 259, v: 1,
+    shop: "Robocraze", u: "https://robocraze.com/products/esp32-c3-super-mini-development-board-unsoldered" },
+  { s: "hub", rb: 1, n: "4-channel I2C/SPI logic level converter (replacement)", p: "Damaged, rebuy. 3.3 V to 5 V for I2C and UART on the breadboard", q: 1, lo: 28, hi: 45, v: 0,
+    shop: "Robocraze", u: "https://robocraze.com/search?q=logic+level+converter" },
+  { s: "hub", rb: 1, n: "7Semi BSS138 logic level converter (replacement)", p: "Damaged, rebuy. Fine for I2C and UART; not for LED strip data", q: 1, lo: 28, hi: 45, v: 0,
+    shop: "Robocraze", u: "https://robocraze.com/search?q=7Semi+BSS138" }
 ];
 
 // Swaps already made to get here: [what, was, now, saving, why]

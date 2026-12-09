@@ -95,7 +95,7 @@ td{padding:11px 8px;vertical-align:top;border-bottom:1px dashed var(--rule)}
 .it{font-weight:700;font-size:16px}
 .pu{font-size:14px;color:var(--soft);margin-top:2px}
 .tag{display:inline-block;font-size:13px;padding:0 6px;border:1px solid;margin-left:6px;line-height:1.55;white-space:nowrap}
-.tag.v{color:var(--mint)}.tag.d{color:var(--bg);background:var(--mint);border-color:var(--mint)}.tag.e{color:var(--amber)}.tag.o{color:var(--soft)}
+.tag.v{color:var(--mint)}.tag.d{color:var(--bg);background:var(--mint);border-color:var(--mint)}.tag.e{color:var(--amber)}.tag.o{color:var(--soft)}.tag.rb{color:var(--bg);background:var(--amber);border-color:var(--amber)}
 .oos{color:var(--red)}
 tr.opt td{opacity:.7}
 tr.done td:not(.ck){opacity:.42}
@@ -343,7 +343,7 @@ document.getElementById("schedules").innerHTML = S.map(sec => {
     const alt = d.alt ? `<div class="pu">or <a href="${esc(d.au)}" rel="noopener">${esc(d.alt)}</a></div>` : "";
     return `<tr data-id="${d.id}" class="${d.o ? "opt" : ""}">
       <td class="ck"><label for="c-${d.id}" title="Ordered"><input type="checkbox" id="c-${d.id}" aria-label="Ordered: ${esc(d.n)}"></label></td>
-      <td class="first"><span class="mono" style="color:var(--soft)">${n}.</span> <span class="it">${esc(d.n)}</span>${d.o ? '<span class="tag o">optional</span>' : ""}<div class="pu">${esc(d.p)}</div></td>
+      <td class="first"><span class="mono" style="color:var(--soft)">${n}.</span> <span class="it">${esc(d.n)}</span>${d.rb ? '<span class="tag rb">rebuy</span>' : ""}${d.o ? '<span class="tag o">optional</span>' : ""}<div class="pu">${esc(d.p)}</div></td>
       <td class="r" data-l="Qty">${d.q}</td>
       <td class="r" data-l="Rate">${rng(d.lo, d.hi)}<span class="tag ${d.v ? "v" : "e"}">${d.v ? "checked" : "est."}</span></td>
       <td class="r" data-l="Amount"><b>${rng(d.lo * d.q, d.hi * d.q)}</b></td>
