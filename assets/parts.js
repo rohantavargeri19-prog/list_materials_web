@@ -158,7 +158,17 @@ window.PARTS = [
   { s: "wire", o: 1, n: "Braided sleeving 6 mm (5 m) + adhesive cable-tie mounts", p: "Finishing touch for the wall: one neat sleeve from the 12 V adapter to the hub, and stick-on mounts to hold runs along the desk and door frame", q: 1, lo: 250, hi: 450, v: 0,
     shop: "Amazon.in", u: "https://www.amazon.in/s?k=braided+cable+sleeve+6mm+5m" },
   { s: "wire", o: 1, n: "Ratcheting crimper (SN-28B type) + JST-XH / Dupont housing kit", p: "Only if you want to make your own leads at exact lengths instead of buying pre-crimped ones. Worth it once you are building several nodes", q: 1, lo: 1000, hi: 1800, v: 0,
-    shop: "Amazon.in", u: "https://www.amazon.in/s?k=SN-28B+crimping+tool+JST+XH+dupont+kit" }
+    shop: "Amazon.in", u: "https://www.amazon.in/s?k=SN-28B+crimping+tool+JST+XH+dupont+kit" },
+
+  // ---- LoRa long-range pair, added 10 Dec 2026 (appended so saved ticks don't shift) ----
+  { s: "hub", n: "EBYTE E22-900T22D LoRa module (SX1262, 22 dBm, UART)", p: "A pair for a kilometre-range link (about 5 km in open line of sight, roughly 1–2 km through buildings): one on the hub, one on a far node such as a gate, terrace or garage sensor, or a pocket alarm pager. Talks plain UART to any ESP32, with no LoRa driver to write. India's licence-free band is 865–867 MHz: set the channel to 15–16 (865.125–866.125 MHz) in Ebyte's config tool. 22 dBm is well under the legal limit", q: 2, lo: 998, hi: 1368, v: 1,
+    shop: "Robu", u: "https://robu.in/product/lora-868mhz-wireless-module-uart/", st: "₹1,159 listed",
+    alt: "ElectroPi, ₹846 + GST (2 in stock)", au: "https://www.electropi.in/ebyte-e22-900t22d-v2-sx1262-lora-868mhz-wireless-module-uart-22dbm-5km-long-range-fec-sma-k-antenna-rf-wireless-transmitter" },
+  { s: "hub", n: "868 MHz SMA antenna for the LoRa modules", p: "Never power a LoRa module without its antenna: it can burn the RF stage. Check whether your seller includes one; if not, a 5 dBi stick for the far node, and for the hub the suction-cup one on its 3 m cable so the antenna sits high on a window instead of behind the wall panel", q: 2, lo: 150, hi: 399, v: 0,
+    shop: "Amazon.in (868 MHz SMA stick)", u: "https://www.amazon.in/s?k=868MHz+LoRa+antenna+SMA+male+5dBi",
+    alt: "5 dBi suction-cup antenna, 3 m cable, ₹399", au: "https://hubtronics.in/5dbi-868mhz-lora-suction-cup-antenna" },
+  { s: "hub", o: 1, n: "Heltec WiFi LoRa 32 V3 (ESP32-S3 + SX1262 + OLED), 863–928 MHz", p: "All-in-one alternative for the far end: ESP32, LoRa radio, screen and battery charger on one board, so a pocket pager is just this plus a LiPo. Also runs Meshtastic (set the region to IN). Buy the 863–928 MHz version, not 433 MHz; the LoRa antenna is on a U.FL socket", q: 1, lo: 2299, hi: 2955, v: 1,
+    shop: "Robocraze", u: "https://robocraze.com/products/v3-version-863mhz-928mhz-sx1262-esp32-wifi-bluetooth-lora-with-0-96-oled-display", st: "In stock" }
 ];
 
 // Swaps already made to get here: [what, was, now, saving, why]
