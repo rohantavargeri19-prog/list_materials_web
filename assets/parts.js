@@ -16,7 +16,9 @@ window.SCHEDULES = [
     w: "Phase 1 door hub (reed switch, radar, iPhone check, Telegram alert) and phase 2 lights. Runs on a spare ESP32 you already own until the node PCB arrives." },
   { k: "drone", no: "III", h: "The Drone Guard",
     w: "Version 1: a custom brushed ESP32 drone with the camera on board. It sits on a pad on the platform above the PC, lifts off when the alarm fires, turns to the door, sends the photo, and lands back on the pad." },
-  { k: "extra", no: "IV", h: "Already Bought, Off the Plan",
+  { k: "wire", no: "IV", h: "Upgrades: Sensors and Wiring",
+    w: "Better than the HC-SR04 and better than loose Dupont jumpers. The radar is the real upgrade for Desk Sentinel; the rest makes the wiring tidy, latched and easy to unplug. Prices checked 10 Dec 2026." },
+  { k: "extra", no: "V", h: "Already Bought, Off the Plan",
     w: "Bench stock from the same two orders, for breadboard tests and the battery door node. Paid, so counted in the money spent." }
 ];
 
@@ -127,7 +129,36 @@ window.PARTS = [
   { s: "hub", rb: 1, n: "4-channel I2C/SPI logic level converter (replacement)", p: "Damaged, rebuy. 3.3 V to 5 V for I2C and UART on the breadboard", q: 1, lo: 28, hi: 45, v: 0,
     shop: "Robocraze", u: "https://robocraze.com/search?q=logic+level+converter" },
   { s: "hub", rb: 1, n: "7Semi BSS138 logic level converter (replacement)", p: "Damaged, rebuy. Fine for I2C and UART; not for LED strip data", q: 1, lo: 28, hi: 45, v: 0,
-    shop: "Robocraze", u: "https://robocraze.com/search?q=7Semi+BSS138" }
+    shop: "Robocraze", u: "https://robocraze.com/search?q=7Semi+BSS138" },
+
+  // ---- IV. Upgrades: sensors and wiring, added 10 Dec 2026 (appended so saved ticks don't shift) ----
+  { s: "wire", n: "HLK-LD2410C mmWave radar (for Desk Sentinel)", p: "Replaces the HC-SR04. The HC-SR04 only measures distance to whatever is in front of it, so a chair back or a still body fools it; the radar sees a person sitting still (breathing) up to 5 m. Same model as your door radar, so one driver for both. UART, 5 V power, 3.3 V logic: wires straight to the ESP32", q: 1, lo: 439, hi: 589, v: 0,
+    shop: "Robu", u: "https://robu.in/product/hlk-ld2410-24ghz-human-presence-body-induction-distance-detection-radar-sensor-module-support-gpio-and-uart-ports/", st: "₹439 listed; you paid ₹589 for the -P",
+    alt: "Probots, ₹495 (out of stock)", au: "https://probots.co.in/hlk-ld2410c-24ghz-mmwave-human-presence-sensor-bluetooth.html" },
+  { s: "wire", o: 1, n: "VL53L1X time-of-flight laser distance sensor (4 m)", p: "Only if you still want an exact distance in cm (e.g. a \"too close to the screen\" warning). Narrow beam, mm accuracy, 3.3 V I2C so it shares the bus with the TFT/LCD; no 5 V echo pin to level-shift like the HC-SR04. Pairs with the radar: radar says someone is there, ToF says how far", q: 1, lo: 499, hi: 499, v: 1,
+    shop: "Probots", u: "https://probots.co.in/tof-vl53l1x-laser-time-of-flight-range-finder-distance-sensor-module.html", st: "In stock",
+    alt: "Robokits, ₹402", au: "https://robokits.co.in/sensors/lidar-laser-rangefinders/vl53l1x-laser-time-of-flight-tof-4-meters-ranging-sensor-module-i2c-interface" },
+  { s: "wire", o: 1, n: "US-100 ultrasonic sensor (3.3 V, temperature-compensated)", p: "Cheapest drop-in if you want to keep ultrasonic: same size as the HC-SR04, but runs on 3.3 V, has temperature compensation and a UART mode (no timing the echo pulse). Still can't see a person sitting still", q: 1, lo: 192, hi: 192, v: 1,
+    shop: "ElectroPi", u: "https://www.electropi.in/us-100-ultrasonic-sensor-distance-measuring-module-with-temperature-compensation", st: "179 in stock (₹163 + GST)" },
+  { s: "wire", o: 1, n: "HLK-LD2450 24 GHz tracking radar", p: "Later: gives X/Y position and speed of up to 3 people, so the hub knows where in the room someone is (could tell the drone which way to turn). UART at 256000 baud; 1.25 mm connector, so check a cable is included", q: 1, lo: 999, hi: 999, v: 1,
+    shop: "Probots", u: "https://probots.co.in/hlk-ld2450-24ghz-mmwave-tracking-radar-sensor.html", st: "In stock" },
+  { s: "wire", n: "JST-XH 2.54 mm 4-pin pre-crimped lead + header", p: "Latched, polarised, can't be plugged in backwards and won't fall out like Dupont. 2.54 mm pitch fits perfboard, so use them on the Mark 2 desk unit and the door node: solder the header on the board, plug the sensor lead in. (The node PCB keeps its JST-PH and Qwiic ports from the Hub list.) Buy one per sensor plus spares", q: 6, lo: 35, hi: 35, v: 1,
+    shop: "Probots", u: "https://probots.co.in/4-pin-jst-xh-polarised-connector-254mm-wire-harness.html", st: "In stock",
+    alt: "Robu, 4-pin XH with 30 cm cable, pack of 5", au: "https://robu.in/?p=530820" },
+  { s: "wire", n: "Pre-cut U-shape breadboard jumper kit, 140 pcs", p: "Flat, cut-to-length solid 22 AWG wires that lie on the breadboard: no loops of Dupont jumpers, easy to follow and photograph. Keep the Dupont leads only for off-board parts", q: 1, lo: 113, hi: 113, v: 1,
+    shop: "The Engineer Store", u: "https://www.theengineerstore.in/products/solderless-breadboard-jumper-wire-connectors-140pcs", st: "Sale price, check stock",
+    alt: "Robocraze 350 pcs, ₹244", au: "https://robocraze.com/products/350pcs-breadboard-assorted-copper-jumper-wire-kit" },
+  { s: "wire", n: "WAGO 221-412 lever connectors (2-way)", p: "For the 12 V and 5 V power runs on the wall: lift the lever, push the wire in, close. Safer than twisted wire and tape, and reusable. 221-413 (3-way) is out of stock at Zbotic", q: 4, lo: 44, hi: 44, v: 1,
+    shop: "Zbotic", u: "https://zbotic.in/product/wago-221-412-connection-terminal/", st: "In stock" },
+  { s: "wire", n: "KF301 2-pin 5.08 mm screw terminals, pack of 5", p: "Solder onto perfboards where power comes in (12 V from the adapter, 5 V to the LED strip) so the thick wires screw down instead of hanging off header pins", q: 1, lo: 30, hi: 60, v: 0,
+    shop: "Robu", u: "https://robu.in/?p=501266" },
+  { s: "wire", o: 1, n: "22 AWG silicone wire, several colours", p: "Soft, doesn't melt under the iron and bends without fatigue: nicer than PVC for the drone and for wiring inside cases. Red/black for power, one colour per signal", q: 1, lo: 300, hi: 600, v: 0,
+    shop: "Robu", u: "https://robu.in/product-category/wires-and-cables/silicone-wires/",
+    alt: "Zbotic, ₹578 per 2 m (out of stock)", au: "https://zbotic.in/product/22awg-high-temperature-flexible-silicone-wire-black/" },
+  { s: "wire", o: 1, n: "Braided sleeving 6 mm (5 m) + adhesive cable-tie mounts", p: "Finishing touch for the wall: one neat sleeve from the 12 V adapter to the hub, and stick-on mounts to hold runs along the desk and door frame", q: 1, lo: 250, hi: 450, v: 0,
+    shop: "Amazon.in", u: "https://www.amazon.in/s?k=braided+cable+sleeve+6mm+5m" },
+  { s: "wire", o: 1, n: "Ratcheting crimper (SN-28B type) + JST-XH / Dupont housing kit", p: "Only if you want to make your own leads at exact lengths instead of buying pre-crimped ones. Worth it once you are building several nodes", q: 1, lo: 1000, hi: 1800, v: 0,
+    shop: "Amazon.in", u: "https://www.amazon.in/s?k=SN-28B+crimping+tool+JST+XH+dupont+kit" }
 ];
 
 // Swaps already made to get here: [what, was, now, saving, why]
