@@ -24,7 +24,7 @@ window.SCHEDULES = [
 
 window.PARTS = [
   // ---- I. Hub ----
-  { s: "hub", w: "online", n: "ESP32-S3 SuperMini", p: "Wall gateway: hears the units over ESP-NOW and serves the dashboard the Samsung tab shows", q: 1, lo: 450, hi: 700, v: 0,
+  { s: "hub", urg: 1, w: "online", n: "ESP32-S3 SuperMini", p: "Wall gateway: hears the units over ESP-NOW and serves the dashboard the Samsung tab shows", q: 1, lo: 450, hi: 700, v: 0,
     shop: "Robu", u: "https://robu.in/?s=ESP32-S3+super+mini" },
   { s: "hub", w: "online", n: "ZORBES wall tablet mount (4.7–13\")", p: "Holds your Samsung tab on the wall; use the tab's own charger and a long USB-C cable (set Protect battery to 85%)", q: 1, lo: 794, hi: 794, v: 1,
     shop: "Amazon.in", u: "https://www.amazon.in/s?k=ZORBES+wall+tablet+mount", st: "Deal price" },
@@ -41,7 +41,7 @@ window.PARTS = [
     shop: "Robu", u: "https://robu.in/?s=12V+2A+adapter" },
   { s: "hub", n: "LM2596 buck converter with voltmeter", p: "12 V down to 5 V for the bench and the first node", q: 1, lo: 129, hi: 129, v: 1, paid: 129, on: "Order 1 (6 items)",
     shop: "Robu", u: "https://robu.in/?s=LM2596" },
-  { s: "hub", w: "local", n: "MP1584 buck converter modules", p: "Small 12 V to 5 V / 3.3 V bucks for the other devices", q: 3, lo: 50, hi: 90, v: 0,
+  { s: "hub", urg: 1, w: "local", n: "MP1584 buck converter modules", p: "Small 12 V to 5 V / 3.3 V bucks for the other devices", q: 3, lo: 50, hi: 90, v: 0,
     shop: "Robu", u: "https://robu.in/?s=MP1584" },
   { s: "hub", n: "WS2812 24-LED ring", p: "Status lights on one data pin; fixes Unit B's RGB trouble", q: 1, lo: 139, hi: 139, v: 1, paid: 139, on: "Order 1 (6 items)",
     shop: "Robu", u: "https://robu.in/?s=WS2812+ring" },
@@ -56,7 +56,7 @@ window.PARTS = [
     shop: "Robu", u: "https://robu.in/?s=STEMMA+QT+Qwiic+JST+SH+4-pin+cable", st: "In stock" },
   { s: "hub", w: "online", n: "Node carrier PCB rev A, 5 assembled", p: "JLCPCB order, including shipping and customs", q: 1, lo: 3000, hi: 6000, v: 0,
     shop: "JLCPCB", u: "https://jlcpcb.com/" },
-  { s: "hub", w: "local", n: "Flux, solder wick, USB power meter", p: "Bench basics for bring-up", q: 1, lo: 400, hi: 700, v: 0,
+  { s: "hub", urg: 1, w: "local", n: "Flux, solder wick, USB power meter", p: "Bench basics for bring-up", q: 1, lo: 400, hi: 700, v: 0,
     shop: "Amazon.in", u: "https://www.amazon.in/s?k=solder+flux+wick+usb+power+meter" },
   { s: "hub", w: "online", o: 1, n: "MAX3485 RS-485 module", p: "Later: wired bus and Modbus practice (phase 5)", q: 2, lo: 80, hi: 150, v: 0,
     shop: "Robu", u: "https://robu.in/?s=MAX3485" },
@@ -72,9 +72,9 @@ window.PARTS = [
     shop: "Oakter", u: "https://oakter.com/mini-ups", st: "From ₹1,299" },
   { s: "dock", n: "100 µF caps, 1N5819 Schottky diodes, ceramic cap box", p: "Part of the brownout protection kit", q: 1, lo: 80, hi: 80, v: 1, paid: 80, on: "Order 2 (18 items)",
     shop: "Robocraze", u: "https://robocraze.com/search?q=1N5819" },
-  { s: "dock", w: "local", n: "470 µF cap, PTC resettable fuse, SMBJ15A TVS", p: "12 V input protection. Polyfuse = \"PTC resettable fuse\", 1.1 A hold, 16 V or more (e.g. MF-R110 / RXEF110). If you can't find one, a 2 A glass fuse in a holder does the same job, it just needs replacing after a fault. SMBJ15A is ₹16", q: 1, lo: 60, hi: 120, v: 0,
+  { s: "dock", urg: 1, w: "local", n: "470 µF cap, PTC resettable fuse, SMBJ15A TVS", p: "12 V input protection. Polyfuse = \"PTC resettable fuse\", 1.1 A hold, 16 V or more (e.g. MF-R110 / RXEF110). If you can't find one, a 2 A glass fuse in a holder does the same job, it just needs replacing after a fault. SMBJ15A is ₹16", q: 1, lo: 60, hi: 120, v: 0,
     shop: "Robu", u: "https://robu.in/?s=ptc+resettable+fuse", alt: "SMBJ15A (Robu)", au: "https://robu.in/?s=SMBJ15A" },
-  { s: "dock", w: "local", n: "2-core wire, JST-PH leads, ABS case", p: "Door wiring: any 2-core 0.5 sq mm flexible wire (or red-black wire) from a local electrical shop. Case: Robu's ₹164 ABS Pi 3 case works as the hub box", q: 1, lo: 250, hi: 400, v: 0,
+  { s: "dock", urg: 1, w: "local", n: "2-core wire, JST-PH leads, ABS case", p: "Door wiring: any 2-core 0.5 sq mm flexible wire (or red-black wire) from a local electrical shop. Case: Robu's ₹164 ABS Pi 3 case works as the hub box", q: 1, lo: 250, hi: 400, v: 0,
     shop: "Local electrical shop", u: "https://robu.in/?s=red+black+wire", alt: "ABS case (Robu)", au: "https://robu.in/?s=raspberry+pi+3+abs+case" },
   { s: "dock", w: "local", n: "SK6812 / WS2812B 5 V strip, 60 LED/m, 2 m", p: "Welcome light and alarm light in one, driven by the hub", q: 1, lo: 400, hi: 900, v: 0,
     shop: "Robu", u: "https://robu.in/?s=WS2812B+strip" },
@@ -124,11 +124,11 @@ window.PARTS = [
   { s: "extra", n: "BC558 transistors, pack of 5", p: "Buzzer and LED drivers", q: 1, lo: 12, hi: 12, v: 1, paid: 12, on: "Order 2 (18 items)", shop: "Robocraze", u: "https://robocraze.com/search?q=BC558" },
 
   // ---- Rebuys: damaged on the bench, 9 Dec 2026 (kept at the end so saved ticks don't shift) ----
-  { s: "dock", w: "local", rb: 1, n: "ESP32-C3 SuperMini (replacement)", p: "Damaged, rebuy. Buy this one first: it runs the door node", q: 1, lo: 259, hi: 259, v: 1,
+  { s: "dock", urg: 1, w: "local", rb: 1, n: "ESP32-C3 SuperMini (replacement)", p: "Damaged, rebuy. Buy this one first: it runs the door node", q: 1, lo: 259, hi: 259, v: 1,
     shop: "Robocraze", u: "https://robocraze.com/products/esp32-c3-super-mini-development-board-unsoldered" },
-  { s: "hub", w: "local", rb: 1, n: "4-channel I2C/SPI logic level converter (replacement)", p: "Damaged, rebuy. 3.3 V to 5 V for I2C and UART on the breadboard", q: 1, lo: 28, hi: 45, v: 0,
+  { s: "hub", urg: 1, w: "local", rb: 1, n: "4-channel I2C/SPI logic level converter (replacement)", p: "Damaged, rebuy. 3.3 V to 5 V for I2C and UART on the breadboard", q: 1, lo: 28, hi: 45, v: 0,
     shop: "Robocraze", u: "https://robocraze.com/search?q=logic+level+converter" },
-  { s: "hub", w: "local", rb: 1, n: "7Semi BSS138 logic level converter (replacement)", p: "Damaged, rebuy. Fine for I2C and UART; not for LED strip data", q: 1, lo: 28, hi: 45, v: 0,
+  { s: "hub", urg: 1, w: "local", rb: 1, n: "7Semi BSS138 logic level converter (replacement)", p: "Damaged, rebuy. Fine for I2C and UART; not for LED strip data", q: 1, lo: 28, hi: 45, v: 0,
     shop: "Robocraze", u: "https://robocraze.com/search?q=7Semi+BSS138" },
 
   // ---- IV. Upgrades: sensors and wiring, added 10 Dec 2026 (appended so saved ticks don't shift) ----
