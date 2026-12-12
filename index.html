@@ -96,6 +96,13 @@ td{padding:11px 8px;vertical-align:top;border-bottom:1px dashed var(--rule)}
 .pu{font-size:14px;color:var(--soft);margin-top:2px}
 .tag{display:inline-block;font-size:13px;padding:0 6px;border:1px solid;margin-left:6px;line-height:1.55;white-space:nowrap}
 .tag.v{color:var(--mint)}.tag.d{color:var(--bg);background:var(--mint);border-color:var(--mint)}.tag.e{color:var(--amber)}.tag.o{color:var(--soft)}.tag.rb{color:var(--bg);background:var(--amber);border-color:var(--amber)}
+.art{display:flex;gap:14px;align-items:flex-start}.art>div{min-width:0;flex:1}
+.ph{flex:none;width:68px;height:68px;border:1px solid var(--rule);background:#fff;padding:3px;position:relative;display:block}
+.ph::after{content:"";position:absolute;inset:-5px;border:1px dashed var(--rule);pointer-events:none}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph.none{background:transparent;display:grid;place-items:center;font:11px/1.25 ui-monospace,Menlo,Consolas,monospace;color:var(--soft);text-align:center;letter-spacing:.04em}
+tr.done .ph img{filter:grayscale(1)}
+@media(max-width:600px){.ph{width:56px;height:56px}}
 .tag.urg{color:#3a0d08;background:var(--red);border-color:var(--red);margin-left:0;margin-right:6px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.tag.wo{color:#a9d4ff;border-style:dashed}.tag.wl{color:var(--bg);background:var(--ink);border-color:var(--ink)}
 .oos{color:var(--red)}
 tr.opt td{opacity:.7}
@@ -290,6 +297,7 @@ tfoot tr{display:flex!important;justify-content:space-between}
           <li>Out-of-stock items name a second shop. Check it before ordering; those second prices weren't confirmed.</li>
           <li>"est." prices come from the project plans, not a shop page. Ranges show low–high.</li>
           <li>Version 1 is a brushed micro drone: 3–4 minute flights and DIY tuning. The 3.5" brushless build stays the upgrade path if you outgrow it.</li>
+          <li>The small photos are reference pictures of the same kind of part, mostly from Robu's product pages, so you can recognise it on a shop shelf. The exact brand or colour you get may differ. Click a photo to see it larger. Rows marked "no photo" are brand-name items or things you make yourself.</li>
           <li><b>"Urgent"</b> marks the parts that block the first breadboard and door-node tests: the damaged-part rebuys, the hub gateway, the bucks, the door wire, 12 V input protection and bench basics. Buy these first.</li>
           <li><b>"Buy at Chickpet"</b> parts are common stock on Chickpet and SP Road, Bengaluru: walk in with the list and compare with the online price shown. <b>"Buy online"</b> parts are specific modules or brands that the shops there rarely keep. For Chickpet parts the shop link is only there as a price check.</li>
           <li>Ticks are kept in this browser only.</li>
@@ -329,13 +337,16 @@ document.getElementById("ftDate").textContent = window.CHECKED;
 document.getElementById("tbCount").textContent = P.length + " in 3 schedules";
 
 let n = 0;
+const ph = d => d.img
+  ? `<a class="ph" href="assets/img/${esc(d.img)}.jpg" target="_blank" rel="noopener" title="Reference photo: ${esc(d.n)}"><img src="assets/img/${esc(d.img)}.jpg" alt="${esc(d.n)}" width="62" height="62" loading="lazy" decoding="async"></a>`
+  : `<span class="ph none" title="No reference photo">no<br>photo</span>`;
 document.getElementById("schedules").innerHTML = S.map(sec => {
   const rows = P.filter(d => d.s === sec.k).map(d => {
     n++;
     if (d.paid) {
       return `<tr data-id="${d.id}" class="done paid">
       <td class="ck"><label for="c-${d.id}" title="Ordered"><input type="checkbox" id="c-${d.id}" checked disabled aria-label="Ordered: ${esc(d.n)}"></label></td>
-      <td class="first"><span class="mono" style="color:var(--soft)">${n}.</span> <span class="it">${esc(d.n)}</span><span class="tag d">ordered</span><div class="pu">${esc(d.p)}</div></td>
+      <td class="first"><div class="art">${ph(d)}<div><span class="mono" style="color:var(--soft)">${n}.</span> <span class="it">${esc(d.n)}</span><span class="tag d">ordered</span><div class="pu">${esc(d.p)}</div></div></div></td>
       <td class="r" data-l="Qty">${d.q}</td>
       <td class="r" data-l="Rate">${f(d.paid / d.q)}</td>
       <td class="r" data-l="Paid"><b>${f(d.paid)}</b></td>
@@ -346,7 +357,7 @@ document.getElementById("schedules").innerHTML = S.map(sec => {
     const alt = d.alt ? `<div class="pu">or <a href="${esc(d.au)}" rel="noopener">${esc(d.alt)}</a></div>` : "";
     return `<tr data-id="${d.id}" class="${d.o ? "opt" : ""}">
       <td class="ck"><label for="c-${d.id}" title="Ordered"><input type="checkbox" id="c-${d.id}" aria-label="Ordered: ${esc(d.n)}"></label></td>
-      <td class="first"><span class="mono" style="color:var(--soft)">${n}.</span> ${d.urg ? '<span class="tag urg">Urgent</span>' : ""}<span class="it">${esc(d.n)}</span>${d.w === "local" ? '<span class="tag wl">Buy at Chickpet</span>' : d.w === "online" ? '<span class="tag wo">Buy online</span>' : ""}${d.rb ? '<span class="tag rb">rebuy</span>' : ""}${d.o ? '<span class="tag o">optional</span>' : ""}<div class="pu">${esc(d.p)}</div></td>
+      <td class="first"><div class="art">${ph(d)}<div><span class="mono" style="color:var(--soft)">${n}.</span> ${d.urg ? '<span class="tag urg">Urgent</span>' : ""}<span class="it">${esc(d.n)}</span>${d.w === "local" ? '<span class="tag wl">Buy at Chickpet</span>' : d.w === "online" ? '<span class="tag wo">Buy online</span>' : ""}${d.rb ? '<span class="tag rb">rebuy</span>' : ""}${d.o ? '<span class="tag o">optional</span>' : ""}<div class="pu">${esc(d.p)}</div></div></div></td>
       <td class="r" data-l="Qty">${d.q}</td>
       <td class="r" data-l="Rate">${rng(d.lo, d.hi)}<span class="tag ${d.v ? "v" : "e"}">${d.v ? "checked" : "est."}</span></td>
       <td class="r" data-l="Amount"><b>${rng(d.lo * d.q, d.hi * d.q)}</b></td>
