@@ -103,6 +103,23 @@ td{padding:11px 8px;vertical-align:top;border-bottom:1px dashed var(--rule)}
 .ph.none{background:transparent;display:grid;place-items:center;font:11px/1.25 ui-monospace,Menlo,Consolas,monospace;color:var(--soft);text-align:center;letter-spacing:.04em}
 tr.done .ph img{filter:grayscale(1)}
 @media(max-width:600px){.ph{width:56px;height:56px}}
+.lbl.s{font-size:15px;font-weight:400}.lbl.xs{font-size:12px;font-weight:400}
+.dots circle{fill:var(--amber)}
+.phase{margin-top:clamp(28px,4vw,52px);border-top:1px solid var(--ink);padding-top:16px}
+.phase>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+.phase h3{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1}
+.pno{font:700 14px "Courier Prime",monospace;color:var(--bg);background:var(--amber);padding:2px 8px;letter-spacing:.06em;text-transform:uppercase}
+.pwhen{font:14px "Courier Prime",monospace;color:var(--soft)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.psheet{margin-top:0}
+.pinfo p{margin:0 0 10px}.steps{margin:0 0 12px;padding-left:1.3em}.steps li{margin-bottom:6px}
+.plist{font:14px/1.45 "Courier Prime",monospace;border:1px dashed var(--rule);padding:10px 14px;margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 28px;align-items:start}.plist>div{min-width:0}
+.plist h4{margin:0 0 6px;font:700 14px "Courier Prime",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.plist ul{margin:0 0 8px;padding-left:1.1em}.plist li{margin:2px 0}.plist .tot{color:var(--amber);font-weight:700}
+.plist a{color:inherit}
+.tag.phs{color:var(--ink);border-style:dotted}
+.ph .sim{position:absolute;left:0;right:0;bottom:0;font:9px/1.4 "Courier Prime",monospace;background:rgba(18,58,107,.85);color:var(--ink);text-align:center;letter-spacing:.05em}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .tag.urg{color:#3a0d08;background:var(--red);border-color:var(--red);margin-left:0;margin-right:6px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.tag.wo{color:#a9d4ff;border-style:dashed}.tag.wl{color:var(--bg);background:var(--ink);border-color:var(--ink)}
 .oos{color:var(--red)}
 tr.opt td{opacity:.7}
@@ -159,7 +176,7 @@ tfoot tr{display:flex!important;justify-content:space-between}
 <body>
 <nav class="top" aria-label="Sections">
   <b>Room Works · Dwg RW-01</b>
-  <a href="#hub">I. Hub</a><a href="#dock">II. Door Dock</a><a href="#drone">III. Drone Guard</a><a href="#wire">IV. Upgrades</a><a href="#extra">V. Bought</a><a href="#economies">Economies</a><a href="#final">Final price</a>
+  <a href="#phases">Phases</a><a href="#hub">I. Hub</a><a href="#dock">II. Door Dock</a><a href="#drone">III. Drone Guard</a><a href="#wire">IV. Upgrades</a><a href="#extra">V. Bought</a><a href="#economies">Economies</a><a href="#final">Final price</a>
 </nav>
 
 <header class="band hero">
@@ -262,6 +279,189 @@ tfoot tr{display:flex!important;justify-content:space-between}
   </div>
 </section>
 
+<section class="band" id="phases" aria-labelledby="ph-h">
+  <div class="wrap">
+    <h2 id="ph-h"><span class="num">§</span>Order of Works: buy in phases</h2>
+    <p class="why">Buy one phase, build it, and only then buy the next. Phase 1 is the door node and the hub on a breadboard, which is where you start now. Each drawing shows what that phase looks like when it's built. Amber marks the parts you buy in that phase, and white marks what you already have.</p>
+
+    <article class="phase" id="phase-1">
+      <header><span class="pno">Phase 1</span><h3>Door node and hub on the breadboard</h3><span class="pwhen">Start now</span></header>
+      <div class="pgrid">
+        <div class="sheet psheet">
+          <svg viewBox="0 0 720 330" role="img" aria-label="Phase 1 drawing: the door with a reed switch and radar wired to an ESP32-C3 door node on a breadboard, sending over ESP-NOW to an ESP32-S3 hub on a second breadboard, powered from 12 V through a buck, with the Samsung tab showing the dashboard">
+            <path class="ln th" d="M10 300 H710"/>
+            <!-- door -->
+            <path class="ln" d="M30 300 V60 H150 V300"/><path class="ln th" d="M42 300 V72 H138 V300"/>
+            <rect class="ln" x="128" y="62" width="14" height="8"/><rect class="ln" x="150" y="66" width="14" height="8"/>
+            <text class="lbl s" x="168" y="58">MC-38 reed</text>
+            <rect class="ln fl" x="62" y="96" width="56" height="36" rx="4"/><circle class="ln th" cx="76" cy="114" r="5"/>
+            <text class="lbl xs" x="90" y="90" text-anchor="middle">LD2410C-P</text>
+            <path class="ln th wave" d="M90 132 q-18 22 0 44 M90 132 q18 22 0 44"/>
+            <!-- door wire -->
+            <path class="ln am" d="M150 74 C200 90,200 190,206 214"/><path class="ln th" d="M118 120 C170 140,180 200,214 214"/>
+            <text class="lbl xs am" x="156" y="198">2-core wire</text>
+            <!-- breadboard A: door node -->
+            <rect class="ln fl" x="190" y="210" width="190" height="80" rx="4"/>
+            <path class="ln th dash" d="M200 230 H370 M200 270 H370"/>
+            <rect class="ln am" x="206" y="236" width="44" height="28" rx="2"/><text class="lbl s am" x="228" y="254" text-anchor="middle">C3</text>
+            <rect class="ln am" x="262" y="240" width="30" height="20"/><text class="lbl xs am" x="277" y="254" text-anchor="middle">LLC</text>
+            <rect class="ln" x="302" y="240" width="22" height="20"/><text class="lbl xs" x="313" y="254" text-anchor="middle">C</text>
+            <rect class="ln am" x="334" y="240" width="34" height="20"/><text class="lbl xs am" x="351" y="254" text-anchor="middle">PTC</text>
+            <text class="lbl s" x="285" y="314" text-anchor="middle">Door node (ESP32-C3)</text>
+            <!-- radio -->
+            <path class="ln th dash am" d="M240 206 C300 120,420 110,470 190"/>
+            <text class="lbl s am" x="355" y="118" text-anchor="middle">ESP-NOW</text>
+            <!-- breadboard B: hub -->
+            <rect class="ln fl" x="430" y="210" width="200" height="80" rx="4"/>
+            <path class="ln th dash" d="M440 230 H620 M440 270 H620"/>
+            <rect class="ln am" x="446" y="236" width="44" height="28" rx="2"/><text class="lbl s am" x="468" y="254" text-anchor="middle">S3</text>
+            <rect class="ln am" x="498" y="238" width="54" height="24"/><text class="lbl xs am" x="525" y="254" text-anchor="middle">MP1584</text>
+            <circle class="ln" cx="590" cy="250" r="18"/><circle class="ln th" cx="590" cy="250" r="10"/>
+            <text class="lbl s" x="530" y="314" text-anchor="middle">Hub gateway (ESP32-S3)</text>
+            <!-- power -->
+            <rect class="ln" x="650" y="236" width="44" height="30" rx="4"/><path class="ln" d="M650 251 H630"/>
+            <text class="lbl xs" x="672" y="284" text-anchor="middle">12 V</text>
+            <!-- tab -->
+            <rect class="ln fl" x="470" y="40" width="190" height="122" rx="10"/><rect class="ln th" x="482" y="52" width="166" height="98"/>
+            <rect class="ln th" x="492" y="62" width="44" height="32"/><rect class="ln th" x="542" y="62" width="44" height="32"/><rect class="ln th" x="592" y="62" width="44" height="32"/>
+            <rect class="ln th am" x="492" y="102" width="94" height="38"/><text class="lbl xs am" x="539" y="125" text-anchor="middle">DOOR OPEN</text>
+            <path class="ln th dash" d="M565 162 V208"/><text class="lbl s" x="575" y="190">Wi-Fi</text>
+            <text class="lbl s" x="565" y="30" text-anchor="middle">Samsung tab, dashboard</text>
+          </svg>
+        </div>
+        <div class="pinfo">
+          <p><b>What it does:</b> when the door opens, the reed switch and the radar tell the door node. It sends that to the hub over ESP-NOW, and the hub lights the ring, shows it on the tab and sends a Telegram alert.</p>
+          <ol class="steps"><li>Build the door node: C3, reed switch and radar on one breadboard, with the PTC fuse and TVS on its 12 V input.</li><li>Build the hub: S3 SuperMini with the MP1584 for 5 V, plus the WS2812 ring.</li><li>Pair them over ESP-NOW and serve the dashboard to the tab.</li><li>Run it for a week and note what fails. That decides the node PCB.</li></ol>
+          
+        </div>
+      </div>
+    <div class="plist" id="plist-1"></div>
+    </article>
+
+    <article class="phase" id="phase-2">
+      <header><span class="pno">Phase 2</span><h3>Door lights and alerts that keep working</h3><span class="pwhen">After phase 1 runs for a week</span></header>
+      <div class="pgrid">
+        <div class="sheet psheet">
+          <svg viewBox="0 0 720 330" role="img" aria-label="Phase 2 drawing: an addressable LED strip around the door frame driven through a 74AHCT125 buffer from its own 5 V adapter, a 4G board with antenna sending SMS when broadband is down, and a mini UPS keeping the router and hub on">
+            <path class="ln th" d="M10 300 H710"/>
+            <path class="ln" d="M60 300 V60 H200 V300"/><path class="ln th" d="M72 300 V72 H188 V300"/>
+            <g class="dots"><circle cx="52" cy="290" r="3"/><circle cx="52" cy="250" r="3"/><circle cx="52" cy="210" r="3"/><circle cx="52" cy="170" r="3"/><circle cx="52" cy="130" r="3"/><circle cx="52" cy="90" r="3"/><circle cx="52" cy="52" r="3"/><circle cx="92" cy="52" r="3"/><circle cx="130" cy="52" r="3"/><circle cx="168" cy="52" r="3"/><circle cx="208" cy="52" r="3"/><circle cx="208" cy="90" r="3"/><circle cx="208" cy="130" r="3"/><circle cx="208" cy="170" r="3"/><circle cx="208" cy="210" r="3"/><circle cx="208" cy="250" r="3"/><circle cx="208" cy="290" r="3"/></g>
+            <text class="lbl s am" x="130" y="36" text-anchor="middle">WS2812B strip, 2 m</text>
+            <path class="ln am" d="M208 230 C250 230,250 230,262 230"/>
+            <rect class="ln fl" x="262" y="200" width="150" height="70" rx="4"/>
+            <rect class="ln am" x="276" y="216" width="56" height="34" rx="2"/><text class="lbl xs am" x="304" y="238" text-anchor="middle">AHCT125</text>
+            <rect class="ln" x="344" y="218" width="54" height="30" rx="2"/><text class="lbl xs" x="371" y="238" text-anchor="middle">C3 node</text>
+            <text class="lbl s" x="337" y="292" text-anchor="middle">5 V data buffer</text>
+            <rect class="ln am" x="290" y="120" width="56" height="36" rx="4"/><path class="ln am" d="M318 156 V200"/><text class="lbl xs am" x="318" y="112" text-anchor="middle">5 V 4 A</text>
+            <!-- 4G -->
+            <rect class="ln fl am" x="460" y="200" width="100" height="70" rx="4"/><text class="lbl s am" x="510" y="240" text-anchor="middle">A7670C</text>
+            <path class="ln am" d="M540 200 V130"/><path class="ln th am" d="M532 130 H548"/>
+            <path class="ln th am" d="M528 118 q12 -12 24 0 M520 110 q20 -20 40 0 M512 102 q28 -28 56 0"/>
+            <rect class="ln" x="610" y="70" width="44" height="76" rx="8"/><path class="ln th" d="M618 84 H646 M618 96 H640"/><text class="lbl xs" x="632" y="166" text-anchor="middle">SMS</text>
+            <text class="lbl s" x="510" y="292" text-anchor="middle">4G backup alert</text>
+            <!-- UPS -->
+            <rect class="ln fl am" x="590" y="216" width="100" height="54" rx="4"/><text class="lbl s am" x="640" y="248" text-anchor="middle">Mini UPS</text>
+            <path class="ln th dash" d="M640 216 V196 H700"/><text class="lbl xs" x="640" y="292" text-anchor="middle">router + hub</text>
+          </svg>
+        </div>
+        <div class="pinfo">
+          <p><b>What it does:</b> the door frame lights up as a welcome light and flashes red as the alarm. The alert still goes out by 4G SMS when broadband drops, and the UPS keeps the router and hub on through a power cut.</p>
+          <ol class="steps"><li>Give the strip its own 5 V adapter and keep it off the ESP32 rail.</li><li>Send the data line through the 74AHCT125 with a 330 Ω resistor, and put the 1000 µF capacitor across the strip power.</li><li>Add the A7670C as the fallback alert path.</li></ol>
+          
+        </div>
+      </div>
+    <div class="plist" id="plist-2"></div>
+    </article>
+
+    <article class="phase" id="phase-3">
+      <header><span class="pno">Phase 3</span><h3>Node PCB and a tidy wall install</h3><span class="pwhen">When the breadboard circuit is proven</span></header>
+      <div class="pgrid">
+        <div class="sheet psheet">
+          <svg viewBox="0 0 720 330" role="img" aria-label="Phase 3 drawing: the Samsung tab on a wall mount, the custom node PCB below it with JST-XH leads to the sensors, WAGO connectors on the power run, and the cables bundled in braided sleeving down to the socket">
+            <path class="ln th" d="M10 300 H710"/><path class="ln th dash" d="M10 20 H710"/>
+            <rect class="ln am" x="80" y="40" width="200" height="130" rx="10"/><rect class="ln th" x="92" y="52" width="176" height="106"/>
+            <path class="ln am" d="M180 170 V184 M150 184 H210"/><text class="lbl s am" x="180" y="204" text-anchor="middle">wall mount</text>
+            <!-- PCB -->
+            <rect class="ln fl am" x="360" y="60" width="130" height="160" rx="6"/>
+            <circle class="ln th" cx="372" cy="72" r="5"/><circle class="ln th" cx="478" cy="72" r="5"/><circle class="ln th" cx="372" cy="208" r="5"/><circle class="ln th" cx="478" cy="208" r="5"/>
+            <rect class="ln" x="388" y="60" width="74" height="44"/><text class="lbl xs" x="425" y="86" text-anchor="middle">S3 module</text>
+            <rect class="ln th am" x="364" y="120" width="16" height="22"/><rect class="ln th am" x="364" y="150" width="16" height="22"/><rect class="ln th am" x="470" y="118" width="16" height="18"/><rect class="ln th am" x="470" y="142" width="16" height="18"/><rect class="ln th am" x="470" y="166" width="16" height="18"/>
+            <rect class="ln th" x="413" y="200" width="24" height="12"/>
+            <text class="lbl s am" x="425" y="244" text-anchor="middle">node PCB 60 × 80</text>
+            <!-- leads -->
+            <path class="ln am" d="M486 127 C560 127,560 90,610 90"/><rect class="ln" x="610" y="76" width="56" height="30" rx="4"/><text class="lbl xs" x="638" y="96" text-anchor="middle">radar</text>
+            <path class="ln am" d="M486 151 C560 151,560 150,610 150"/><rect class="ln" x="610" y="136" width="56" height="30" rx="4"/><text class="lbl xs" x="638" y="156" text-anchor="middle">LCD</text>
+            <path class="ln am" d="M486 175 C560 175,560 210,610 210"/><rect class="ln" x="610" y="196" width="56" height="30" rx="4"/><text class="lbl xs" x="638" y="216" text-anchor="middle">LEDs</text>
+            <text class="lbl s am" x="580" y="60" text-anchor="middle">JST-XH leads</text>
+            <!-- power run -->
+            <path class="ln" d="M380 220 V262 H260"/><rect class="ln am" x="228" y="252" width="32" height="20" rx="3"/><rect class="ln am" x="190" y="252" width="32" height="20" rx="3"/>
+            <text class="lbl xs am" x="225" y="290" text-anchor="middle">WAGO</text>
+            <path class="ln am" style="stroke-width:6;opacity:.6" d="M190 262 H110 V300"/><text class="lbl xs am" x="100" y="246" text-anchor="middle">sleeve</text>
+            <rect class="ln" x="94" y="300" width="32" height="14"/>
+          </svg>
+        </div>
+        <div class="pinfo">
+          <p><b>What it does:</b> the breadboard circuit becomes your own node PCB, so each unit is one board with plug-in leads. The tab goes on the wall, and the power and wiring are latched, labelled and sleeved.</p>
+          <ol class="steps"><li>Finish the Altium layout, review it with Claude, then order 5 assembled boards from JLCPCB.</li><li>While they ship, make the JST-XH leads and fit the WAGO and KF301 power joints.</li><li>Rebuild the door node and Desk Sentinel Mark 2 on the PCB.</li></ol>
+          
+        </div>
+      </div>
+    <div class="plist" id="plist-3"></div>
+    </article>
+
+    <article class="phase" id="phase-4">
+      <header><span class="pno">Phase 4</span><h3>The Drone Guard</h3><span class="pwhen">After the hub and door are on PCBs</span></header>
+      <div class="pgrid">
+        <div class="sheet psheet">
+          <svg viewBox="0 0 720 330" role="img" aria-label="Phase 4 drawing: a brushed micro drone lifting off a foam landing pad on a platform above the PC, turning to the door and photographing it with its XIAO camera">
+            <path class="ln th" d="M10 300 H710"/>
+            <rect class="ln" x="60" y="200" width="200" height="100"/><rect class="ln th" x="80" y="215" width="160" height="70"/><text class="lbl xs" x="160" y="256" text-anchor="middle">PC</text>
+            <path class="ln" d="M40 170 H280 M60 170 V200 M260 170 V200"/>
+            <path class="ln am fl" d="M100 170 L120 150 H240 L220 170 Z"/><text class="lbl xs am" x="170" y="140" text-anchor="middle">foam pad</text>
+            <path class="ln th dash" d="M170 150 V96"/>
+            <g><path class="ln am" d="M110 86 H230"/><ellipse class="ln am" cx="120" cy="82" rx="26" ry="7"/><ellipse class="ln am" cx="220" cy="82" rx="26" ry="7"/><rect class="ln am fl" x="150" y="86" width="40" height="18" rx="4"/><circle class="ln am" cx="190" cy="96" r="4"/></g>
+            <text class="lbl s am" x="170" y="50" text-anchor="middle">ESP32 drone + XIAO camera</text>
+            <path class="ln th am" d="M194 96 L560 60 M194 96 L560 250"/>
+            <path class="ln" d="M560 300 V50 H680 V300"/><path class="ln th" d="M572 300 V62 H668 V300"/>
+            <text class="lbl s" x="620" y="36" text-anchor="middle">door</text>
+            <rect class="ln" x="400" y="210" width="70" height="56" rx="6"/><path class="ln th" d="M412 226 H458 M412 240 H446"/><text class="lbl xs" x="435" y="286" text-anchor="middle">photo to Telegram</text>
+          </svg>
+        </div>
+        <div class="pinfo">
+          <p><b>What it does:</b> when the alarm fires, the drone lifts off the pad above the PC, turns to the door, sends a photo, and lands back on the pad.</p>
+          <ol class="steps"><li>Build the flight board: ESP32-S3 SuperMini, MPU-6050 and four AO3400 motor switches.</li><li>Fly it tethered and low first, then add the flow and height module.</li><li>Fit the XIAO camera last.</li></ol>
+          
+        </div>
+      </div>
+    <div class="plist" id="plist-4"></div>
+    </article>
+
+    <article class="phase" id="phase-5">
+      <header><span class="pno">Phase 5</span><h3>Room lights, long range and later upgrades</h3><span class="pwhen">Whenever you want them</span></header>
+      <div class="pgrid">
+        <div class="sheet psheet">
+          <svg viewBox="0 0 720 330" role="img" aria-label="Phase 5 drawing: smart batten, bulb and light strip in the room, a pair of LoRa modules linking across a kilometre, and a Raspberry Pi running Home Assistant">
+            <path class="ln th" d="M10 300 H710"/>
+            <rect class="ln am" x="40" y="40" width="180" height="14" rx="7"/><text class="lbl xs am" x="130" y="76" text-anchor="middle">Wipro batten</text>
+            <path class="ln" d="M90 300 V180"/><path class="ln am" d="M70 180 L110 180 L100 150 H80 Z"/><text class="lbl xs am" x="90" y="136" text-anchor="middle">WiZ bulb</text>
+            <path class="ln am dash" d="M150 290 H260"/><text class="lbl xs am" x="205" y="280" text-anchor="middle">Tapo strip</text>
+            <!-- LoRa -->
+            <rect class="ln am" x="320" y="200" width="60" height="40" rx="4"/><path class="ln am" d="M370 200 V150"/><text class="lbl xs am" x="350" y="260" text-anchor="middle">E22 hub</text>
+            <rect class="ln am" x="600" y="200" width="60" height="40" rx="4"/><path class="ln am" d="M650 200 V150"/><text class="lbl xs am" x="630" y="260" text-anchor="middle">E22 far</text>
+            <path class="ln th dash am" d="M372 140 C450 60,570 60,648 140"/><text class="lbl s am" x="510" y="78" text-anchor="middle">LoRa, about 1–2 km</text>
+            <rect class="ln" x="420" y="206" width="130" height="64" rx="4"/><text class="lbl xs" x="485" y="236" text-anchor="middle">Raspberry Pi</text><text class="lbl xs" x="485" y="252" text-anchor="middle">Home Assistant</text>
+          </svg>
+        </div>
+        <div class="pinfo">
+          <p><b>What it does:</b> the smart lights join the hub's scenes. A LoRa pair reaches a far node or a pocket pager, and a Raspberry Pi can run Home Assistant so the PC can sleep. None of these block the earlier phases.</p>
+          
+        </div>
+      </div>
+    <div class="plist" id="plist-5"></div>
+    </article>
+  </div>
+</section>
+
 <main class="band" style="padding-top:0">
   <div class="wrap" id="schedules"></div>
 </main>
@@ -297,7 +497,7 @@ tfoot tr{display:flex!important;justify-content:space-between}
           <li>Out-of-stock items name a second shop. Check it before ordering; those second prices weren't confirmed.</li>
           <li>"est." prices come from the project plans, not a shop page. Ranges show low–high.</li>
           <li>Version 1 is a brushed micro drone: 3–4 minute flights and DIY tuning. The 3.5" brushless build stays the upgrade path if you outgrow it.</li>
-          <li>The small photos are reference pictures of the same kind of part, mostly from Robu's product pages, so you can recognise it on a shop shelf. The exact brand or colour you get may differ. Click a photo to see it larger. Rows marked "no photo" are brand-name items or things you make yourself.</li>
+          <li>The small photos are reference pictures of the same kind of part, mostly from Robu's product pages, so you can recognise it on a shop shelf. The exact brand or colour you get may differ. A photo marked "SIMILAR" shows a close relative, not the exact item. Five photos load straight from the brand or shop site and fall back to "no photo" if that site moves them. Click a photo to see it larger.</li>
           <li><b>"Urgent"</b> marks the parts that block the first breadboard and door-node tests: the damaged-part rebuys, the hub gateway, the bucks, the door wire, 12 V input protection and bench basics. Buy these first.</li>
           <li><b>"Buy at Chickpet"</b> parts are common stock on Chickpet and SP Road, Bengaluru: walk in with the list and compare with the online price shown. <b>"Buy online"</b> parts are specific modules or brands that the shops there rarely keep. For Chickpet parts the shop link is only there as a price check.</li>
           <li>Ticks are kept in this browser only.</li>
@@ -337,16 +537,18 @@ document.getElementById("ftDate").textContent = window.CHECKED;
 document.getElementById("tbCount").textContent = P.length + " in 3 schedules";
 
 let n = 0;
+const imgSrc = k => /^https?:/.test(k) ? k : "assets/img/" + k + (/\.\w+$/.test(k) ? "" : ".jpg");
+const NOPH = '<span class="ph none" title="No reference photo">no<br>photo</span>';
 const ph = d => d.img
-  ? `<a class="ph" href="assets/img/${esc(d.img)}.jpg" target="_blank" rel="noopener" title="Reference photo: ${esc(d.n)}"><img src="assets/img/${esc(d.img)}.jpg" alt="${esc(d.n)}" width="62" height="62" loading="lazy" decoding="async"></a>`
-  : `<span class="ph none" title="No reference photo">no<br>photo</span>`;
+  ? `<a class="ph" href="${esc(imgSrc(d.img))}" target="_blank" rel="noopener" title="Reference photo${d.imgs ? " (similar part, not the exact one)" : ""}: ${esc(d.n)}"><img src="${esc(imgSrc(d.img))}" alt="${esc(d.n)}" width="62" height="62" loading="lazy" decoding="async" referrerpolicy="no-referrer">${d.imgs ? '<span class="sim">SIMILAR</span>' : ""}</a>`
+  : NOPH;
 document.getElementById("schedules").innerHTML = S.map(sec => {
   const rows = P.filter(d => d.s === sec.k).map(d => {
     n++;
     if (d.paid) {
       return `<tr data-id="${d.id}" class="done paid">
       <td class="ck"><label for="c-${d.id}" title="Ordered"><input type="checkbox" id="c-${d.id}" checked disabled aria-label="Ordered: ${esc(d.n)}"></label></td>
-      <td class="first"><div class="art">${ph(d)}<div><span class="mono" style="color:var(--soft)">${n}.</span> <span class="it">${esc(d.n)}</span><span class="tag d">ordered</span><div class="pu">${esc(d.p)}</div></div></div></td>
+      <td class="first"><div class="art">${ph(d)}<div><span class="mono" style="color:var(--soft)">${n}.</span> <span class="it">${esc(d.n)}</span><span class="tag d">ordered</span><a class="tag phs" href="#phase-${d.phase}">Phase ${d.phase}</a><div class="pu">${esc(d.p)}</div></div></div></td>
       <td class="r" data-l="Qty">${d.q}</td>
       <td class="r" data-l="Rate">${f(d.paid / d.q)}</td>
       <td class="r" data-l="Paid"><b>${f(d.paid)}</b></td>
@@ -357,7 +559,7 @@ document.getElementById("schedules").innerHTML = S.map(sec => {
     const alt = d.alt ? `<div class="pu">or <a href="${esc(d.au)}" rel="noopener">${esc(d.alt)}</a></div>` : "";
     return `<tr data-id="${d.id}" class="${d.o ? "opt" : ""}">
       <td class="ck"><label for="c-${d.id}" title="Ordered"><input type="checkbox" id="c-${d.id}" aria-label="Ordered: ${esc(d.n)}"></label></td>
-      <td class="first"><div class="art">${ph(d)}<div><span class="mono" style="color:var(--soft)">${n}.</span> ${d.urg ? '<span class="tag urg">Urgent</span>' : ""}<span class="it">${esc(d.n)}</span>${d.w === "local" ? '<span class="tag wl">Buy at Chickpet</span>' : d.w === "online" ? '<span class="tag wo">Buy online</span>' : ""}${d.rb ? '<span class="tag rb">rebuy</span>' : ""}${d.o ? '<span class="tag o">optional</span>' : ""}<div class="pu">${esc(d.p)}</div></div></div></td>
+      <td class="first"><div class="art">${ph(d)}<div><span class="mono" style="color:var(--soft)">${n}.</span> ${d.urg ? '<span class="tag urg">Urgent</span>' : ""}<span class="it">${esc(d.n)}</span>${d.w === "local" ? '<span class="tag wl">Buy at Chickpet</span>' : d.w === "online" ? '<span class="tag wo">Buy online</span>' : ""}${d.rb ? '<span class="tag rb">rebuy</span>' : ""}${d.o ? '<span class="tag o">optional</span>' : ""}<a class="tag phs" href="#phase-${d.phase}">Phase ${d.phase}</a><div class="pu">${esc(d.p)}</div></div></div></td>
       <td class="r" data-l="Qty">${d.q}</td>
       <td class="r" data-l="Rate">${rng(d.lo, d.hi)}<span class="tag ${d.v ? "v" : "e"}">${d.v ? "checked" : "est."}</span></td>
       <td class="r" data-l="Amount"><b>${rng(d.lo * d.q, d.hi * d.q)}</b></td>
@@ -375,6 +577,23 @@ document.getElementById("schedules").innerHTML = S.map(sec => {
 
 const optT = document.getElementById("optT"), hideT = document.getElementById("hideT");
 try { const ui = JSON.parse(localStorage.getItem("rw-ui") || "{}"); optT.checked = !!ui.opt; hideT.checked = !!ui.hide; } catch (e) {}
+
+document.querySelectorAll(".ph img").forEach(im => {
+  const swap = () => { const a = im.closest(".ph"); if (a) a.outerHTML = NOPH; };
+  if (im.complete && im.naturalWidth === 0 && im.currentSrc) swap(); else im.addEventListener("error", swap, { once: true });
+});
+
+for (let k = 1; k <= 5; k++) {
+  const box = document.getElementById("plist-" + k); if (!box) continue;
+  const rows = P.filter(d => d.phase === k);
+  const buy = rows.filter(d => !d.paid && !d.o), opt = rows.filter(d => !d.paid && d.o), have = rows.filter(d => d.paid);
+  let a = 0, b = 0; buy.forEach(d => { a += d.lo * d.q; b += d.hi * d.q; });
+  const li = d => `<li>${d.urg ? '<b style="color:var(--red)">URGENT</b> ' : ""}${esc(d.n)}${d.q > 1 ? " ×" + d.q : ""}${d.w === "local" ? " · Chickpet" : d.w === "online" ? " · online" : ""}</li>`;
+  box.innerHTML =
+    (buy.length ? `<div><h4>Buy in this phase (${buy.length})</h4><ul>${buy.map(li).join("")}</ul><div class="tot">Phase ${k} to buy: ${rng(a, b)}</div></div>` : "") +
+    (opt.length ? `<div><h4>Optional (${opt.length})</h4><ul>${opt.map(li).join("")}</ul></div>` : "") +
+    (have.length ? `<div><h4>Already have (${have.length})</h4><ul>${have.map(d => `<li>${esc(d.n)}${d.dmg ? ' <span style="color:var(--red)">(damaged, rebuy listed)</span>' : ""}</li>`).join("")}</ul></div>` : "");
+}
 
 function totals() {
   const inc = d => !d.o || optT.checked;
