@@ -8,39 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/manual.css">
 <style>
-/* Same cyanotype sheet as the parts schedule: prussian blue ground, chalk ink, amber pencil, mint for checked. */
-:root{--bg:#123a6b;--deep:#0d2c53;--ink:#eef4ff;--soft:rgba(238,244,255,.72);--rule:rgba(232,240,255,.28);--amber:#ffd6a0;--mint:#b9f5c8;--red:#ffb3a7;--sky:#a9d4ff;--lilac:#e2ccff;--gnd:#9fb2cc;color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:24px 24px}
-body.lock{overflow:hidden}
-a{color:inherit;text-underline-offset:3px}
-.mono{font-family:"Courier Prime",ui-monospace,monospace}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1200px;margin:0 auto}
-nav.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px);background:rgba(13,44,83,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);font:15px/1.2 "Courier Prime",monospace}
-nav.top b{margin-right:auto;font-weight:700}
-nav.top a{text-decoration:none;padding:12px 2px;border-bottom:1px solid transparent}
-nav.top a:hover,nav.top a:focus-visible{border-bottom-color:var(--amber);outline:none}
-
-/* hero */
-.hero h1{margin:0;font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.015em;font-weight:700;max-width:18ch;text-wrap:balance}
-.kicker{font:700 14px "Courier Prime",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
-.lede{max-width:60ch;margin:16px 0 0;font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
 .howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink);margin-top:clamp(20px,3vw,34px);font:14px/1.4 "Courier Prime",monospace}
 .howto div{padding:12px 14px;border-right:1px solid var(--rule)}.howto div:last-child{border-right:0}
 .howto b{display:block;color:var(--amber);margin-bottom:4px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font:14px "Courier Prime",monospace}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-.legend i{width:14px;height:14px;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+#legend{margin-top:16px}
 .tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:20px}
 .tools input{font:16px "Courier Prime",monospace;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:10px 12px;min-height:44px;width:min(380px,100%)}
 .tools input::placeholder{color:var(--soft)}
 .tools input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .count{font:14px "Courier Prime",monospace;color:var(--soft)}
-
-/* phases */
 .phase{border-top:1px solid var(--ink);padding-top:16px;margin-top:clamp(36px,5vw,64px)}
 .phase:first-of-type{margin-top:0}
 .phase>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
@@ -54,97 +32,26 @@ nav.top a:hover,nav.top a:focus-visible{border-bottom-color:var(--amber);outline
 .cat h3::after{content:"";flex:1;border-top:1px dashed var(--rule)}
 .cat h3 small{font-weight:400;color:var(--soft);letter-spacing:0;text-transform:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-
-/* material card */
-.mat{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start;text-align:left;width:100%;padding:14px;border:1px solid var(--rule);background:rgba(13,44,83,.55);color:var(--ink);font:inherit;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s;z-index:1}
+.mat{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start;text-decoration:none;padding:14px;border:1px solid var(--rule);background:rgba(13,44,83,.55);color:var(--ink);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s;z-index:1}
 .mat::before,.mat::after{content:"";position:absolute;width:12px;height:12px;border:solid var(--ink);pointer-events:none}
 .mat::before{left:-1px;top:-1px;border-width:2px 0 0 2px}.mat::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
 .mat .shadow{position:absolute;left:10%;right:10%;bottom:-16px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,8,24,.65),transparent);opacity:0;transform:scaleX(.6);transition:opacity .25s,transform .25s;pointer-events:none;z-index:-1}
 .mat:hover,.mat:focus-visible,.mat.lift{transform:translateY(-6px);border-color:var(--amber);background:rgba(13,44,83,.9);outline:none}
 .mat:hover .shadow,.mat:focus-visible .shadow,.mat.lift .shadow{opacity:1;transform:scaleX(1)}
 .mat:focus-visible{box-shadow:0 0 0 2px var(--amber)}
-.ph{width:76px;height:76px;border:1px solid var(--rule);background:#fff;padding:3px;position:relative;display:block}
-.ph img{width:100%;height:100%;object-fit:contain;display:block}
-.ph.none{background:transparent;display:grid;place-items:center;font:11px/1.25 "Courier Prime",monospace;color:var(--soft);text-align:center}
 .mat .nm{display:block;font-weight:700;font-size:18px;line-height:1.15}
 .mat .sm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.3;color:var(--soft);margin-top:4px}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.tag{display:inline-block;font:12px/1.55 "Courier Prime",monospace;padding:0 6px;border:1px solid;white-space:nowrap}
-.tag.d{color:var(--bg);background:var(--mint);border-color:var(--mint)}.tag.o{color:var(--soft)}.tag.rb{color:var(--bg);background:var(--amber);border-color:var(--amber)}.tag.pin{color:var(--sky);border-style:dashed}.tag.q{color:var(--lilac);border-style:dotted}
 .mat[hidden],.cat[hidden],.phase[hidden]{display:none}
-
-/* hover pop-up: the module's parts float out, each with a soft shadow below */
-#pop{position:fixed;z-index:30;pointer-events:none;width:min(330px,calc(100vw - 24px));opacity:0;transform:translateY(8px);transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1)}
+/* hover preview: the part's own drawing, its components lifting one after another */
+#pop{position:fixed;z-index:30;pointer-events:none;width:min(340px,calc(100vw - 24px));opacity:0;transform:translateY(10px) scale(.97);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);background:rgba(13,44,83,.97);border:1px solid var(--amber);padding:12px 14px 10px;box-shadow:0 30px 40px -18px rgba(0,6,20,.9)}
 #pop.show{opacity:1;transform:none}
-#pop .pt{font:700 12px "Courier Prime",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin:0 0 8px;padding:6px 10px;background:var(--deep);border:1px solid var(--amber);display:inline-block;box-shadow:0 12px 18px -10px rgba(0,6,20,.9)}
-#pop ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#pop li{position:relative;background:#f7fbff;color:#0d2c53;border:1px solid #0d2c53;padding:6px 10px 6px 34px;font:13px/1.3 "Courier Prime",monospace;opacity:0;transform:translateY(-10px) scale(.94);box-shadow:0 16px 18px -12px rgba(0,6,20,.95),0 4px 0 -1px rgba(13,44,83,.25)}
-#pop li b{display:block;font-size:13.5px}
-#pop li span{color:#33507a}
-#pop li::before{content:attr(data-n);position:absolute;left:8px;top:8px;width:18px;height:18px;border-radius:50%;background:#0d2c53;color:#f7fbff;font:700 11px/18px "Courier Prime",monospace;text-align:center}
-#pop.show li{animation:popin .32s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(var(--i) * 45ms)}
-@keyframes popin{to{opacity:1;transform:none}}
-#pop .hint{margin-top:8px;font:12px "Courier Prime",monospace;color:var(--soft);text-align:right}
-
-/* detail panel */
-#scrim{position:fixed;inset:0;z-index:40;background:rgba(5,18,38,.6);opacity:0;pointer-events:none;transition:opacity .25s}
-#scrim.show{opacity:1;pointer-events:auto}
-#panel{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(860px,100vw);background:var(--bg);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px;border-left:1px solid var(--ink);box-shadow:-30px 0 60px -20px rgba(0,6,20,.8);transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto;overscroll-behavior:contain}
-#panel.show{transform:none}
-.pbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px clamp(16px,3vw,32px);background:rgba(13,44,83,.95);border-bottom:1px solid var(--rule);font:14px "Courier Prime",monospace}
-.pbar button{font:700 14px "Courier Prime",monospace;background:transparent;color:var(--ink);border:1px solid var(--ink);min-height:40px;padding:0 14px;cursor:pointer}
-.pbar button:hover,.pbar button:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
-.pbody{padding:clamp(18px,3vw,32px)}
-.phead{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
-.phead .ph{width:120px;height:120px}
-.phead h2{margin:0;font-size:clamp(28px,3.6vw,40px);line-height:1.05}
-.phead .sum{margin:8px 0 0;font-size:19px;color:var(--soft)}
-.psec{margin-top:26px}
-.psec>h3{margin:0 0 10px;font:700 14px "Courier Prime",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:10px}
-.psec>h3::after{content:"";flex:1;border-top:1px solid var(--rule)}
-.use{margin:0;padding:0;list-style:none;font:15px/1.45 "Courier Prime",monospace}
-.use li{padding:6px 0;border-bottom:1px dashed var(--rule)}
-.use a{color:var(--amber)}
-.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0}
-.specs div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px dashed var(--rule);font:14px/1.4 "Courier Prime",monospace}
-.specs dt{color:var(--soft)}.specs dd{margin:0}
-.comp{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.comp li{border:1px solid var(--rule);padding:8px 10px 8px 40px;position:relative;font:14px/1.35 "Courier Prime",monospace;background:rgba(13,44,83,.5)}
-.comp li::before{content:attr(data-n);position:absolute;left:9px;top:9px;width:22px;height:22px;border:1px solid var(--amber);color:var(--amber);border-radius:50%;font:700 12px/20px "Courier Prime",monospace;text-align:center}
-.comp b{display:block}.comp span{color:var(--soft)}
-.pinwrap{border:1px solid var(--ink);padding:10px;position:relative;overflow-x:auto;background:rgba(13,44,83,.4)}
-.pinwrap::before{content:"";position:absolute;inset:5px;border:1px solid var(--rule);pointer-events:none}
-.pinwrap svg{display:block;margin:0 auto;max-width:100%;height:auto}
-.pinwrap .none{padding:16px;font:14px "Courier Prime",monospace;color:var(--soft)}
-svg .brd{fill:rgba(232,240,255,.07);stroke:var(--ink);stroke-width:2}
-svg .tab{fill:var(--deep);stroke:var(--ink);stroke-width:1.5}
-svg .bl{fill:var(--ink);font:700 15px "Courier Prime",monospace;text-anchor:middle}
-svg .tl{fill:var(--soft);font:12px "Courier Prime",monospace;text-anchor:middle}
-svg .pn{font:13px "Courier Prime",monospace}
-svg .pnum{fill:var(--soft);font:10px "Courier Prime",monospace}
-svg .lead{stroke-width:2}
-svg .pin{cursor:default}
-svg .pin rect.hit{fill:transparent}
-svg .pin.on rect.pad{stroke:#fff;stroke-width:2.5}
-svg .pin.on text.pn{font-weight:700;fill:#fff}
-table.pins{width:100%;border-collapse:collapse;font:14px/1.4 "Courier Prime",monospace;margin-top:12px}
-table.pins th{text-align:left;font-weight:400;color:var(--soft);padding:6px 8px;border-bottom:1px solid var(--ink)}
-table.pins td{padding:7px 8px;border-bottom:1px dashed var(--rule);vertical-align:top}
-table.pins tr.on td{background:rgba(255,214,160,.12)}
-table.pins td.nm{font-weight:700;white-space:nowrap}
-.sw{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
-.qa details{border-bottom:1px dashed var(--rule)}
-.qa summary{cursor:pointer;padding:10px 0 10px 28px;position:relative;font-size:19px;font-weight:700;line-height:1.3;list-style:none}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::before{content:"Q";position:absolute;left:0;top:11px;font:700 14px "Courier Prime",monospace;color:var(--amber);width:20px;height:20px;border:1px solid var(--amber);text-align:center;line-height:18px}
-.qa details[open] summary::before{background:var(--amber);color:var(--bg)}
-.qa summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.qa p{margin:0 0 12px 28px;font-size:18px;color:var(--soft)}
-.src{font:13px/1.6 "Courier Prime",monospace;color:var(--soft)}
-.src a{color:var(--sky)}
-footer{border-top:1px solid var(--ink);font:14px/1.6 "Courier Prime",monospace;color:var(--soft)}
-@media(max-width:760px){.howto{grid-template-columns:minmax(0,1fr)}.howto div{border-right:0;border-bottom:1px solid var(--rule)}.howto div:last-child{border-bottom:0}.specs,.comp{grid-template-columns:minmax(0,1fr)}.phead{grid-template-columns:84px minmax(0,1fr)}.phead .ph{width:84px;height:84px}nav.top b{width:100%}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#pop li{opacity:1;transform:none}}
+#pop .pt{font:700 12px "Courier Prime",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+#pop .pa{max-width:290px;margin:12px auto 6px}
+#pop .pa svg{max-height:230px}
+#pop ol{margin:6px 0 0;padding-left:1.4em;font:12.5px/1.45 "Courier Prime",monospace;columns:2;column-gap:16px}
+#pop .hint{margin-top:6px;font:12px "Courier Prime",monospace;color:var(--soft);text-align:right}
+@media(max-width:760px){.howto{grid-template-columns:minmax(0,1fr)}.howto div{border-right:0;border-bottom:1px solid var(--rule)}.howto div:last-child{border-bottom:0}nav.top b{width:100%}}
 </style>
 </head>
 <body>
@@ -160,12 +67,11 @@ footer{border-top:1px solid var(--ink);font:14px/1.6 "Courier Prime",monospace;c
     <h1>The Field Manual: every part, phase by phase</h1>
     <p class="lede">The same parts as the schedule, sorted into the five building phases and then by what they do. Each one has its pin diagram, what every pin is for, what is inside the module, and the questions you will hit on the bench, answered from the datasheets.</p>
     <div class="howto">
-      <div><b>Hover a part</b>Its components float out with a short note on each one.</div>
-      <div><b>Click a part</b>Opens the full sheet: pin diagram, pin table, specs, Q&amp;A, sources.</div>
-      <div><b>Hover a pin</b>In the sheet, the pin lights up in both the drawing and the table.</div>
+      <div><b>Hover a part</b>Its board drawing pops up and every component on it lifts off, one after another.</div>
+      <div><b>Click a part</b>Opens its own page: a large drawing of the board where you pick up each component and click it to read about it.</div>
+      <div><b>Below the drawing</b>The pin diagram, a pin-by-pin table, specs, Q&amp;A and datasheet links.</div>
     </div>
-    <div class="legend" aria-label="Pin colour key" id="legend"></div>
-    <div class="tools">
+        <div class="tools">
       <label class="mono" for="q" style="position:absolute;left:-9999px">Find a part</label>
       <input id="q" type="search" placeholder="Find a part, pin or chip (e.g. UART, SX1262)" autocomplete="off">
       <span class="count" id="count"></span>
@@ -181,48 +87,23 @@ footer{border-top:1px solid var(--ink);font:14px/1.6 "Courier Prime",monospace;c
 </div></footer>
 
 <div id="pop" aria-hidden="true"></div>
-<div id="scrim"></div>
-<aside id="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle" tabindex="-1" hidden></aside>
 
 <script src="assets/parts.js"></script>
 <script src="assets/knowledge-a.js"></script>
 <script src="assets/knowledge-b.js"></script>
+<script src="assets/knowledge-art.js"></script>
+<script src="assets/manual-core.js"></script>
 <script>
 (() => {
-const P = window.PARTS || [], K = window.K || {};
-const PHASES = [
-  [1, "Door node and hub on the breadboard", "Start now", "When the door opens, the reed switch and the radar tell the door node. It sends that to the hub over ESP-NOW, and the hub lights the ring, shows it on the tab and sends a Telegram alert."],
-  [2, "Door lights and alerts that keep working", "After phase 1 runs for a week", "The door frame lights up as a welcome light and flashes red as the alarm. The alert still goes out by 4G SMS when broadband drops, and the UPS keeps the router and hub on through a power cut."],
-  [3, "Node PCB and a tidy wall install", "When the breadboard circuit is proven", "The breadboard circuit becomes your own node PCB, so each unit is one board with plug-in leads. The tab goes on the wall, and the power and wiring are latched, labelled and sleeved."],
-  [4, "The Drone Guard", "After the hub and door are on PCBs", "When the alarm fires, the drone lifts off the pad above the PC, turns to the door, sends a photo, and lands back on the pad."],
-  [5, "Room lights, long range and later upgrades", "Whenever you want them", "The smart lights join the hub's scenes. A LoRa pair reaches a far node or a pocket pager, and a Raspberry Pi can run Home Assistant so the PC can sleep."]
-];
-const CATS = [["brain","Brains","microcontroller boards"],["sense","Sensors","what the system notices"],["radio","Radios and links","how units talk"],["power","Power","supplies, converters, batteries, protection"],["light","Lights and screens","what people see"],["logic","Small parts","logic, transistors, passives"],["wire","Wiring and connectors","how it all plugs together"],["mech","Frames and mechanics","the drone's body and the wall install"],["smart","Smart home devices","finished products the hub controls"],["tools","Tools","bench and crimping"]];
-const TYPES = {p:["Power","var(--amber)","Power"],g:["Ground","var(--gnd)","Ground"],io:["GPIO / signal","var(--mint)","GPIO"],c:["Bus (UART, I2C, SPI)","var(--sky)","Bus"],a:["Analog-capable GPIO","var(--lilac)","Analog"],x:["Control / strapping","var(--red)","Control"],n:["Reserved / other","rgba(238,244,255,.45)","Other"]};
-// parts.js row index -> manual entry. Rows are only ever appended, so indexes are stable.
-const ROWMAP = ["s3mini","mount","crowpanel","s3devkit","c3","c3","adapter12","lm2596","mp1584","ring","tapo","wipro","wiz","qwiic","nodepcb","bench","max3485","rpi4","ld2410c","mc38","ups","caps","protect","wire2c","strip","adapter5","ahct125","channel","a7670c","flowdeck","xiao","s3mini","mpu6050","motors","props","ao3400","lipo","q100","pad","litewing","tft","cell18650","breadboard","jumpers","lvl","bc558","c3","lvl","lvl","ld2410c","vl53l1x","us100","ld2450","jstxh","ujumper","wago","kf301","silicone","sleeve","crimper","e22","antenna","heltec"];
-
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const imgSrc = k => !k ? "" : /^https?:/.test(k) ? k : "assets/img/" + k + (/\.\w+$/.test(k) ? "" : ".jpg");
-const ph = (k, alt) => k ? `<span class="ph"><img src="${esc(imgSrc(k))}" alt="${esc(alt)}" loading="lazy" onerror="this.parentNode.className='ph none';this.parentNode.textContent='no photo'"></span>` : `<span class="ph none">no photo</span>`;
-
-// Build entries: unknown rows still get a basic card from parts.js
-const USES = {}; // id -> [{phase, row}]
-P.forEach((r, i) => {
-  let id = ROWMAP[i];
-  if (!id || !K[id]) { id = "row" + i; K[id] = K[id] || { n: r.n, cat: "logic", img: r.img, sum: r.p, specs: [], parts: [], d: { k: "none" }, pins: [], qa: [], src: [] }; }
-  (USES[id] = USES[id] || []).push({ phase: r.phase, r });
-});
-
-document.getElementById("legend").innerHTML = Object.values(TYPES).map(([l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("");
-
-// ---- phases ----
+if (location.hash.startsWith("#m-")) { location.replace("part.html?p=" + encodeURIComponent(location.hash.slice(3))); return; }
+const { esc, ph } = M; M.build();
+const P = M.P, K = M.K, USES = M.USES;
 let total = 0;
 const root = document.getElementById("phases");
-root.innerHTML = PHASES.map(([k, h, when, what]) => {
-  const ids = [...new Set(P.map((r, i) => r.phase === k ? (K[ROWMAP[i]] ? ROWMAP[i] : "row" + i) : null).filter(Boolean))];
+root.innerHTML = M.PHASES.map(([k, h, when, what]) => {
+  const ids = [...new Set(P.map((r, i) => r.phase === k ? (K[M.ROWMAP[i]] ? M.ROWMAP[i] : "row" + i) : null).filter(Boolean))];
   total += ids.length;
-  const groups = CATS.map(([c, cn, cd]) => {
+  const groups = M.CATS.map(([c, cn, cd]) => {
     const list = ids.filter(id => K[id].cat === c);
     if (!list.length) return "";
     return `<div class="cat"><h3>${cn} <small>${cd} · ${list.length}</small></h3><div class="grid">${list.map(id => card(id, k)).join("")}</div></div>`;
@@ -233,12 +114,13 @@ root.innerHTML = PHASES.map(([k, h, when, what]) => {
 function card(id, k) {
   const m = K[id], rows = USES[id].filter(u => u.phase === k).map(u => u.r);
   const paid = rows.some(r => r.paid), rb = rows.some(r => r.rb), opt = rows.every(r => r.o);
-  const tags = (paid ? '<span class="tag d">bought</span>' : "") + (rb ? '<span class="tag rb">rebuy</span>' : "") + (opt ? '<span class="tag o">optional</span>' : "") + (m.pins.length ? `<span class="tag pin">${m.pins.length} pins</span>` : "") + (m.qa.length ? `<span class="tag q">${m.qa.length} Q&amp;A</span>` : "");
+  const nc = M.comps(m).list.length;
+  const tags = (paid ? '<span class="tag d">bought</span>' : "") + (rb ? '<span class="tag rb">rebuy</span>' : "") + (opt ? '<span class="tag o">optional</span>' : "") + (nc ? `<span class="tag q">${nc} parts drawn</span>` : "") + (m.pins.length ? `<span class="tag pin">${m.pins.length} pins</span>` : "");
   const hay = [m.n, m.sum, ...m.pins.map(p => p[1] + " " + p[3]), ...m.parts.map(p => p.join(" ")), ...m.specs.map(s => s.join(" "))].join(" ").toLowerCase();
-  return `<button type="button" class="mat" data-id="${id}" data-hay="${esc(hay)}" aria-haspopup="dialog"><span class="shadow"></span>${ph(m.img, m.n)}<span><span class="nm">${esc(m.n)}</span><span class="sm">${esc(m.sum)}</span><span class="tags">${tags}</span></span></button>`;
+  return `<a class="mat" href="part.html?p=${id}" data-id="${id}" data-hay="${esc(hay)}"><span class="shadow"></span>${ph(m.img, m.n)}<span><span class="nm">${esc(m.n)}</span><span class="sm">${esc(m.sum)}</span><span class="tags">${tags}</span></span></a>`;
 }
 
-// ---- search ----
+// search
 const q = document.getElementById("q"), count = document.getElementById("count");
 function filter() {
   const t = q.value.trim().toLowerCase(); let shown = 0;
@@ -249,26 +131,24 @@ function filter() {
 }
 q.addEventListener("input", filter); filter();
 
-// ---- hover pop-up ----
+// hover preview
 const pop = document.getElementById("pop"), fine = matchMedia("(hover:hover) and (pointer:fine)");
-let cur = null, hideT;
-function showPop(btn) {
-  const m = K[btn.dataset.id]; if (!m.parts.length) return;
-  clearTimeout(hideT); if (cur && cur !== btn) cur.classList.remove("lift");
-  cur = btn; btn.classList.add("lift");
-  pop.innerHTML = `<div class="pt">Inside: ${esc(m.n.split(" (")[0])}</div><ol>${m.parts.map(([a, b], i) => `<li data-n="${i + 1}" style="--i:${i}"><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol><div class="hint">click for the full sheet</div>`;
+let cur = null, hideT, goT;
+function showPop(a) {
+  const m = K[a.dataset.id]; const { list } = M.comps(m); if (!m.art) return;
+  clearTimeout(hideT); clearTimeout(goT); if (cur && cur !== a) cur.classList.remove("lift");
+  cur = a; a.classList.add("lift");
+  pop.innerHTML = `<div class="pt">Inside: ${esc(m.n.split(" (")[0])}</div><div class="pa">${M.board(m, { mini: 1 })}</div><ol>${list.slice(0, 10).map(c => `<li>${esc(c.n)}</li>`).join("")}</ol><div class="hint">click to open its page</div>`;
   pop.classList.remove("show"); pop.style.visibility = "hidden"; pop.style.left = "0px"; pop.style.top = "0px";
   requestAnimationFrame(() => {
-    const r = btn.getBoundingClientRect(), pw = pop.offsetWidth, phh = pop.offsetHeight;
+    const r = a.getBoundingClientRect(), pw = pop.offsetWidth, phh = pop.offsetHeight;
     let left = Math.min(Math.max(12, r.left + r.width / 2 - pw / 2), innerWidth - pw - 12), top;
-    if (r.bottom + 22 + phh < innerHeight - 8) top = r.bottom + 22;            // below
-    else if (r.top - phh - 14 > 64) top = r.top - phh - 14;                   // above
-    else {                                                                     // beside
-      top = Math.min(Math.max(64, r.top + r.height / 2 - phh / 2), innerHeight - phh - 8);
-      left = r.right + 18 + pw < innerWidth - 8 ? r.right + 18 : Math.max(8, r.left - pw - 18);
-    }
+    if (r.bottom + 18 + phh < innerHeight - 8) top = r.bottom + 18;
+    else if (r.top - phh - 14 > 64) top = r.top - phh - 14;
+    else { top = Math.min(Math.max(64, r.top + r.height / 2 - phh / 2), innerHeight - phh - 8); left = r.right + 18 + pw < innerWidth - 8 ? r.right + 18 : Math.max(8, r.left - pw - 18); }
     pop.style.left = left + "px"; pop.style.top = top + "px"; pop.style.visibility = "";
     void pop.offsetWidth; pop.classList.add("show");
+    goT = setTimeout(() => { const s = pop.querySelector(".boardsvg"); s && s.classList.add("go"); }, 180);
   });
 }
 function hidePop() { hideT = setTimeout(() => { pop.classList.remove("show"); if (cur) cur.classList.remove("lift"); cur = null; }, 60); }
@@ -277,89 +157,6 @@ root.addEventListener("mouseout", e => { const b = e.target.closest(".mat"); if 
 root.addEventListener("focusin", e => { const b = e.target.closest(".mat"); if (b && fine.matches) showPop(b); });
 root.addEventListener("focusout", hidePop);
 addEventListener("scroll", () => { if (cur) { pop.classList.remove("show"); cur.classList.remove("lift"); cur = null; } }, { passive: true });
-
-// ---- pin diagram ----
-function diagram(m) {
-  const d = m.d || {};
-  if (d.k === "none" || !m.pins.length) return `<div class="none">No electrical pins: this part is mechanical or a finished product. See the notes and Q&amp;A below.</div>`;
-  const pitch = d.pitch || 26, cw = 7.9, stub = 18;
-  const S = { L: [], R: [], B: [] };
-  m.pins.forEach((p, i) => S[p[0]].push([p, i]));
-  const lab = arr => Math.max(0, ...arr.map(([p]) => p[1].length)) * cw + 14;
-  const lines = String(d.label || m.n).split("\n");
-  const lw = lab(S.L), rw = lab(S.R), bh = S.B.length ? lab(S.B) : 0;
-  const isDip = d.k === "dip";
-  const bw = Math.max(isDip ? 120 : 150, S.B.length * pitch + 40, Math.max(...lines.map(l => l.length)) * 9 + 30);
-  const rowsN = Math.max(S.L.length, S.R.length);
-  const tabH = d.top ? 26 : 0;
-  const bhgt = Math.max(rowsN * pitch + 28, lines.length * 19 + 40) + tabH;
-  const ox = (S.L.length ? lw + stub : 20), oy = 14 + (d.top ? 12 : 0);
-  const W = ox + bw + (S.R.length ? stub + rw : 20), H = oy + bhgt + (S.B.length ? stub + bh : 16);
-  const col = t => (TYPES[t] || TYPES.n)[1];
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Pin diagram of ${esc(m.n)}">`;
-  s += `<rect class="brd" x="${ox}" y="${oy}" width="${bw}" height="${bhgt}" rx="${isDip ? 4 : 8}"/>`;
-  if (isDip) s += `<path d="M${ox + bw / 2 - 12} ${oy} a12 12 0 0 0 24 0" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
-  if (d.top) { const tw = Math.max(70, d.top.length * 8 + 20); s += `<rect class="tab" x="${ox + bw / 2 - tw / 2}" y="${oy - 12}" width="${tw}" height="24" rx="3"/><text class="tl" x="${ox + bw / 2}" y="${oy + 4}">${esc(d.top)}</text>`; }
-  const cy = oy + tabH + (bhgt - tabH) / 2 - (lines.length - 1) * 9.5;
-  lines.forEach((l, i) => s += `<text class="bl" x="${ox + bw / 2}" y="${cy + i * 19 + 5}">${esc(l)}</text>`);
-  const y0 = oy + tabH + 14 + pitch / 2;
-  S.L.forEach(([p, i], j) => { const y = y0 + j * pitch, c = col(p[2]);
-    s += `<g class="pin" data-i="${i}"><rect class="hit" x="0" y="${y - pitch / 2}" width="${ox + 10}" height="${pitch}"/><line class="lead" x1="${ox - stub}" y1="${y}" x2="${ox}" y2="${y}" stroke="${c}"/><rect class="pad" x="${ox - stub - 5}" y="${y - 5}" width="10" height="10" fill="${c}"/><text class="pn" x="${ox - stub - 10}" y="${y + 4}" text-anchor="end" fill="${c}">${esc(p[1])}</text>${isDip ? `<text class="pnum" x="${ox + 6}" y="${y + 3}">${j + 1}</text>` : ""}</g>`; });
-  S.R.forEach(([p, i], j) => { const y = y0 + j * pitch, c = col(p[2]), x = ox + bw;
-    s += `<g class="pin" data-i="${i}"><rect class="hit" x="${x - 10}" y="${y - pitch / 2}" width="${W - x + 10}" height="${pitch}"/><line class="lead" x1="${x}" y1="${y}" x2="${x + stub}" y2="${y}" stroke="${c}"/><rect class="pad" x="${x + stub - 5}" y="${y - 5}" width="10" height="10" fill="${c}"/><text class="pn" x="${x + stub + 10}" y="${y + 4}" fill="${c}">${esc(p[1])}</text>${isDip ? `<text class="pnum" x="${x - 6}" y="${y + 3}" text-anchor="end">${S.L.length + S.R.length - j}</text>` : ""}</g>`; });
-  const bx0 = ox + bw / 2 - (S.B.length - 1) * pitch / 2, by = oy + bhgt;
-  S.B.forEach(([p, i], j) => { const x = bx0 + j * pitch, c = col(p[2]);
-    s += `<g class="pin" data-i="${i}"><rect class="hit" x="${x - pitch / 2}" y="${by - 10}" width="${pitch}" height="${H - by + 10}"/><line class="lead" x1="${x}" y1="${by}" x2="${x}" y2="${by + stub}" stroke="${c}"/><rect class="pad" x="${x - 5}" y="${by + stub - 5}" width="10" height="10" fill="${c}"/><text class="pn" transform="translate(${x + 4} ${by + stub + 10}) rotate(90)" fill="${c}">${esc(p[1])}</text><text class="pnum" x="${x}" y="${by - 6}" text-anchor="middle">${j + 1}</text></g>`; });
-  return s + "</svg>";
-}
-
-// ---- detail panel ----
-const panel = document.getElementById("panel"), scrim = document.getElementById("scrim");
-let lastFocus = null;
-function open(id, push = true) {
-  const m = K[id]; if (!m) return;
-  lastFocus = document.activeElement;
-  pop.classList.remove("show");
-  const cat = CATS.find(c => c[0] === m.cat) || CATS[0];
-  const uses = USES[id].map(({ phase, r }) => `<li><a href="#phase-${phase}" data-close>Phase ${phase}</a> · ${esc(r.n)}${r.q > 1 ? ` × ${r.q}` : ""}${r.paid ? " · bought" : ""}${r.o ? " · optional" : ""}${r.rb ? " · rebuy" : ""}<br><span style="color:var(--soft)">${esc(r.p)}</span></li>`).join("");
-  panel.innerHTML = `
-  <div class="pbar"><span>${esc(cat[1])} · sheet ${esc(id)}</span><button type="button" data-close>Close ✕</button></div>
-  <div class="pbody">
-    <div class="phead">${ph(m.img, m.n)}<div><h2 id="pTitle">${esc(m.n)}</h2><p class="sum">${esc(m.sum)}</p></div></div>
-    <div class="psec"><h3>In your build</h3><ul class="use">${uses}</ul></div>
-    ${m.specs.length ? `<div class="psec"><h3>Key figures</h3><dl class="specs">${m.specs.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>` : ""}
-    ${m.parts.length ? `<div class="psec"><h3>What's inside</h3><ol class="comp">${m.parts.map(([a, b], i) => `<li data-n="${i + 1}"><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol></div>` : ""}
-    <div class="psec"><h3>Pin diagram</h3><div class="pinwrap">${diagram(m)}</div>
-    ${m.pins.length ? `<table class="pins"><thead><tr><th>#</th><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody>${m.pins.map((p, i) => `<tr data-i="${i}"><td>${i + 1}</td><td class="nm">${esc(p[1])}</td><td><span class="sw" style="background:${(TYPES[p[2]] || TYPES.n)[1]}"></span>${esc((TYPES[p[2]] || TYPES.n)[2])}</td><td>${esc(p[3])}</td></tr>`).join("")}</tbody></table>` : ""}</div>
-    ${m.qa.length ? `<div class="psec qa"><h3>Questions and answers</h3>${m.qa.map(([a, b], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join("")}</div>` : ""}
-    ${m.src.length ? `<div class="psec"><h3>Sources</h3><div class="src">${m.src.map(([a, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join("<br>")}</div></div>` : ""}
-  </div>`;
-  panel.hidden = false; document.body.classList.add("lock");
-  requestAnimationFrame(() => { panel.classList.add("show"); scrim.classList.add("show"); panel.scrollTop = 0; panel.focus(); });
-  if (push) history.replaceState(null, "", "#m-" + id);
-}
-function close() {
-  panel.classList.remove("show"); scrim.classList.remove("show"); document.body.classList.remove("lock");
-  setTimeout(() => { if (!panel.classList.contains("show")) panel.hidden = true; }, 360);
-  if (location.hash.startsWith("#m-")) history.replaceState(null, "", location.pathname + location.search);
-  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-}
-root.addEventListener("click", e => { const b = e.target.closest(".mat"); if (b) open(b.dataset.id); });
-scrim.addEventListener("click", close);
-panel.addEventListener("click", e => { const c = e.target.closest("[data-close]"); if (!c) return; if (c.tagName === "A") { e.preventDefault(); close(); setTimeout(() => document.querySelector(c.getAttribute("href")).scrollIntoView({ behavior: "smooth" }), 50); } else close(); });
-addEventListener("keydown", e => {
-  if (!panel.classList.contains("show")) return;
-  if (e.key === "Escape") close();
-  if (e.key === "Tab") { const f = [...panel.querySelectorAll("button,a,summary")]; if (!f.length) return; const a = f[0], z = f[f.length - 1];
-    if (e.shiftKey && (document.activeElement === a || document.activeElement === panel)) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
-});
-// pin highlight: drawing <-> table
-function mark(i, on) { panel.querySelectorAll(`[data-i="${i}"]`).forEach(el => el.classList.toggle("on", on)); }
-panel.addEventListener("mouseover", e => { const t = e.target.closest("[data-i]"); if (t) mark(t.dataset.i, true); });
-panel.addEventListener("mouseout", e => { const t = e.target.closest("[data-i]"); if (t && !t.contains(e.relatedTarget)) mark(t.dataset.i, false); });
-
-if (location.hash.startsWith("#m-")) open(location.hash.slice(3), false);
-addEventListener("hashchange", () => { if (location.hash.startsWith("#m-")) open(location.hash.slice(3), false); });
 })();
 </script>
 </body>

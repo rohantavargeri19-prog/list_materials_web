@@ -11,5 +11,7 @@ Hosted with GitHub Pages from the `main` branch root.
 
 ## Field manual
 
-- `manual.html`: every part sorted by building phase and then by kind, with a pin diagram, a pin-by-pin table, what's inside each module (hover a card), Q&A and datasheet links (click a card). Link straight to one part with `manual.html#m-ld2410c`.
-- `assets/knowledge-a.js`, `assets/knowledge-b.js`: the manual's notes per part. Phases come from `parts.js`; the `ROWMAP` list in `manual.html` ties each `parts.js` row (by position) to its notes, so add an entry there when you append a row.
+- `manual.html`: every part sorted by building phase and then by kind. Hover a card to see its board drawing with the components lifting off; click it to open that part's own page.
+- `part.html?p=<id>` (e.g. `part.html?p=ld2410c`): a separate page per part with a drawn top view of the board. Hover a component and it is picked up off the board with a shadow underneath; click it for what it is, what it does on this board and what kind of part it is. Below: pin diagram, pin-by-pin table, specs, Q&A and datasheet links.
+- `assets/knowledge-a.js`, `assets/knowledge-b.js`: notes, pins and Q&A per part. `assets/knowledge-art.js`: the board drawings (`[type, x, y, w, h, partIndex, opts]` per component). `assets/manual-core.js`: shared code (phases, pin diagram, drawing engine). `assets/manual.css`: shared styles.
+- Phases come from `parts.js`; `ROWMAP` in `manual-core.js` ties each `parts.js` row (by position) to its notes, so add an entry there when you append a row.
